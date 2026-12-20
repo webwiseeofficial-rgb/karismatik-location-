@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karismatik Location – Location de voitures, réservation sur WhatsApp</title>
 <meta name="description" content="Karismatik Location : Roewe i5, Livan, Fiat Tipo et Renault Symbol à louer. 300 km par jour inclus, livraison aux aéroports d'Oran et de Tlemcen. Réservation directe sur WhatsApp.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Karismatik Location – Location de voitures">
 <meta property="og:description" content="Réservez votre voiture en un message WhatsApp. Livraison aux aéroports d'Oran et de Tlemcen.">
 <meta property="og:image" content="assets/logo.jpg">
@@ -17,13 +17,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000;
-  --panel:#0c0c0e;
-  --line:#242428;
-  --text:#ecedef;
-  --muted:#9a9ca4;
-  --gold:#c9a14a;
-  --gold-soft:#e6cd8c;
+  --bg:#fff;
+  --panel:#f5f5f6;
+  --line:#e4e4e7;
+  --text:#111113;
+  --muted:#6a6b72;
+  --gold:#8a6a1f;
+  --gold-soft:#8a6a1f;
   --streak:#f1e13b;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -35,23 +35,23 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+:focus-visible{outline:2px solid #111113;outline-offset:3px}
 
-.chrome{background:linear-gradient(180deg,#fff 20%,#8d9098 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chrome{color:var(--text)}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:.01em}
 h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s;font-family:var(--body)}
 .btn:active{transform:scale(.98)}
-.btn-gold{background:linear-gradient(135deg,#e9d38f,#b88f38);color:#150f02}
-.btn-gold:hover{background:linear-gradient(135deg,#f2deA0,#c9a14a)}
-.btn-line{border-color:#3a3a40;color:var(--text)}
-.btn-line:hover{border-color:var(--gold)}
+.btn-gold{background:#111113;color:#fff}
+.btn-gold:hover{background:#2c2c30}
+.btn-line{border-color:#cfcfd4;color:var(--text)}
+.btn-line:hover{border-color:#111113}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 
 /* Nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
 .brand span{color:var(--gold);font-weight:500;margin-left:8px}
@@ -61,12 +61,15 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 .nav .btn{padding:10px 20px;font-size:.92rem}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;text-align:center;padding:36px 0 84px}
-.hero-logo{width:min(620px,92vw);aspect-ratio:1;margin:0 auto -70px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 38%,transparent 69%);mask-image:radial-gradient(circle at 50% 50%,#000 38%,transparent 69%)}
+
+/* Hero */
+.hero{padding:64px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);max-width:12ch}
+.hero p{max-width:44ch;margin:22px 0 32px;color:var(--muted);font-size:1.1rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-logo{aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 36px 70px -28px rgba(0,0,0,.5)}
 .hero-logo img{width:100%;height:100%;object-fit:cover}
-.hero h1{position:relative;font-size:clamp(2.6rem,7.2vw,5.4rem);max-width:15ch;margin-inline:auto}
-.hero p{position:relative;max-width:46ch;margin:22px auto 34px;color:var(--muted);font-size:1.1rem}
-.hero-cta{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* Sections */
 section{padding:92px 0}
@@ -75,8 +78,8 @@ section{padding:92px 0}
 
 /* Fleet */
 .fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.car{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.car-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#eceef1 0%,#cfd2d8 100%);display:flex;align-items:center;justify-content:center;padding:14px}
+.car{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.car-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#f4f4f6 0%,#e2e4e8 100%);display:flex;align-items:center;justify-content:center;padding:14px}
 .car-stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
 .car-stage img.swap{opacity:0}
 .car-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
@@ -85,9 +88,9 @@ section{padding:92px 0}
 .car-meta{color:var(--muted);font-size:.95rem}
 .swatches{display:flex;align-items:center;gap:12px}
 .swatches span.lbl{color:var(--muted);font-size:.92rem;min-width:84px}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid #3a3a40;cursor:pointer;padding:0;background:var(--c);transition:border-color .2s,transform .15s}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #d0d0d5;cursor:pointer;padding:0;background:var(--c);transition:border-color .2s,transform .15s}
 .sw:hover{transform:scale(1.08)}
-.sw[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px #000,0 0 0 4px var(--gold)}
+.sw[aria-pressed="true"]{border-color:#111113;box-shadow:0 0 0 3px #fff,0 0 0 4px #111113}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tier{padding:14px 10px;text-align:center}
 .tier + .tier{border-left:1px solid var(--line)}
@@ -135,13 +138,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .float-wa{display:none}
 
 @media (max-width:860px){
+  .hero{padding:40px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-logo{max-width:440px}
   .nav ul{display:none}
   .fleet{grid-template-columns:1fr}
   .km-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
   section{padding:68px 0}
-  .hero{padding-bottom:64px}
-  .hero-logo{margin-bottom:-44px}
-  .float-wa{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0));box-shadow:0 8px 30px rgba(0,0,0,.7)}
+  .float-wa{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0));box-shadow:0 8px 30px rgba(0,0,0,.28)}
   footer{padding-bottom:92px}
   .cond dd{font-size:1.4rem}
 }
@@ -168,14 +172,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
   <div class="hero">
-    <div class="hero-logo"><img src="assets/logo.jpg" alt="Karismatik Location" width="1024" height="1024" fetchpriority="high"></div>
-    <div class="wrap">
-      <h1 class="chrome">Choisissez votre voiture. Réservez sur WhatsApp.</h1>
-      <p>Berlines et SUV récents, tarifs clairs dès 5 500 DA par jour, livraison possible aux aéroports d'Oran et de Tlemcen.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg>Réserver sur WhatsApp</a>
-        <a class="btn btn-line" href="#flotte">Voir les voitures</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Choisissez votre voiture. Réservez sur WhatsApp.</h1>
+        <p>Berlines et SUV récents, tarifs clairs dès 5 500 DA par jour, livraison possible aux aéroports d'Oran et de Tlemcen.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg>Réserver sur WhatsApp</a>
+          <a class="btn btn-line" href="#flotte">Voir les voitures</a>
+        </div>
       </div>
+      <div class="hero-logo"><img src="assets/logo.jpg" alt="Karismatik Location" width="1024" height="1024" fetchpriority="high"></div>
     </div>
   </div>
 
