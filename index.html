@@ -56,23 +56,35 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 /* Nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
 .brand span{color:var(--gold);font-weight:500;margin-left:8px}
 .nav ul{display:flex;gap:28px;list-style:none}
 .nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s}
 .nav ul a:hover{color:var(--text)}
 .nav .btn{padding:10px 20px;font-size:.92rem}
 
-/* Hero */
+.brand img{width:36px;height:36px;border-radius:9px;object-fit:cover}
 
 /* Hero */
-.hero{padding:64px 0 88px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);max-width:12ch}
-.hero p{max-width:44ch;margin:22px 0 32px;color:var(--muted);font-size:1.1rem}
+.hero{padding:56px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.7rem);max-width:13ch}
+.hero p{max-width:44ch;margin:22px 0 30px;color:var(--muted);font-size:1.1rem}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-logo{aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 36px 70px -28px rgba(0,0,0,.5)}
-.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero-facts{display:flex;margin-top:38px;border-top:1px solid var(--line)}
+.hero-facts div{flex:1;padding:16px 14px 0 0}
+.hero-facts div + div{border-left:1px solid var(--line);padding-left:16px}
+.hero-facts b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.15}
+.hero-facts small{color:var(--muted);font-size:.85rem}
+.hero-stage{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#f7f7f9 0%,#dcdee3 100%);box-shadow:0 40px 70px -36px rgba(0,0,0,.4)}
+.hs-imgs img{position:absolute;left:5%;top:7%;width:90%;height:68%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .7s}
+.hs-imgs img.on{opacity:1}
+.hs-dots{position:absolute;top:18px;right:18px;display:flex;gap:6px}
+.hs-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#b9bbc2;cursor:pointer;transition:width .25s,background .25s}
+.hs-dots button.on{width:24px;background:#111113}
+.hs-cap{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(0,0,0,.14);padding-top:14px}
+.hs-name{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1}
+.hs-price{color:var(--muted);font-size:.95rem}
 
 /* Sections */
 section{padding:92px 0}
@@ -141,33 +153,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .float-wa{display:none}
 
 @media (max-width:860px){
-  .hero{padding:40px 0 56px}
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .hero-logo{max-width:440px}
+  .hero{padding:34px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-text{text-align:center}
+  .hero h1,.hero p{margin-inline:auto}
+  .hero p{margin-top:18px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn,.contact-cta .btn,.deliver .btn,.car .btn{text-align:center;justify-content:center}
+  .hero-facts{text-align:center}
+  .hero-facts div{padding:16px 6px 0}
+  .hero-facts div + div{padding-left:6px}
+  .hero-facts b{font-size:1.1rem}
+  .hs-cap{left:18px;right:18px;bottom:16px}
+  .hs-name{font-size:1.4rem}
+  .deliver .wrap{flex-direction:column;text-align:center}
+  .deliver .lead{margin-inline:auto}
+  .deliver .btn{width:100%}
+  .contact-cta{align-items:stretch;text-align:center}
+  .contact-cta .lead{margin-inline:auto}
   .nav ul{display:none}
-  .fleet{grid-template-columns:repeat(2,1fr);gap:16px}
+  .fleet{grid-template-columns:1fr}
   .km-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
   section{padding:68px 0}
   .float-wa{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0));box-shadow:0 8px 30px rgba(0,0,0,.28)}
   footer{padding-bottom:92px}
   .cond dd{font-size:1.4rem}
-}
-@media (max-width:560px){
-  .fleet{gap:12px}
-  .car-stage{aspect-ratio:4/3;padding:8px}
-  .car-body{padding:14px 12px 14px;gap:12px}
-  .car-top{flex-direction:column;align-items:flex-start;gap:2px}
-  .car h3{font-size:1.35rem}
-  .car-meta{font-size:.82rem}
-  .swatches{gap:8px;flex-wrap:wrap}
-  .swatches span.lbl{min-width:0;flex-basis:100%;font-size:.82rem}
-  .sw{width:26px;height:26px}
-  .tiers{grid-template-columns:1fr}
-  .tier{display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px;text-align:left}
-  .tier + .tier{border-left:0;border-top:1px solid var(--line)}
-  .tier b{font-size:1.15rem;order:2}
-  .tier small{font-size:.8rem}
-  .car .btn{padding:12px 8px;font-size:.86rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -181,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">KARISMATIK<span>LOCATION</span></a>
+    <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="36" height="36">KARISMATIK<span>LOCATION</span></a>
     <ul>
       <li><a href="#flotte">Nos voitures</a></li>
       <li><a href="#kilometrage">Kilométrage</a></li>
@@ -202,8 +212,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg>Réserver sur WhatsApp</a>
           <a class="btn btn-line" href="#flotte">Voir les voitures</a>
         </div>
+        <div class="hero-facts">
+          <div><b>300 km</b><small>par jour inclus</small></div>
+          <div><b>Oran, Tlemcen</b><small>livraison aéroport</small></div>
+          <div><b>WhatsApp</b><small>réservation directe</small></div>
+        </div>
       </div>
-      <div class="hero-logo"><img src="assets/logo.jpg" alt="Karismatik Location" width="1024" height="1024" fetchpriority="high"></div>
+      <div class="hero-stage" aria-label="Aperçu de la flotte">
+        <div class="hs-imgs"><img class="on" src="assets/roewe-i5-gris.jpg" alt="Roewe i5 2026 grise" fetchpriority="high"></div>
+        <div class="hs-dots"></div>
+        <div class="hs-cap"><b class="hs-name">ROEWE i5 2026</b><span class="hs-price">dès 9 000 DA par jour</span></div>
+      </div>
     </div>
   </div>
 
@@ -358,6 +377,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     });
     fleet.appendChild(el);
   });
+
+  var slides = [
+    {img:"assets/roewe-i5-gris.jpg", name:"ROEWE i5 2026", price:"dès 9 000 DA par jour", alt:"Roewe i5 2026 grise"},
+    {img:"assets/livan-noir.jpg", name:"LIVAN 2026", price:"dès 9 000 DA par jour", alt:"Livan 2026 noire"},
+    {img:"assets/tipo-gris.jpg", name:"FIAT TIPO 2025", price:"dès 9 000 DA par jour", alt:"Fiat Tipo 2025 grise"},
+    {img:"assets/symbol-marron.jpg", name:"RENAULT SYMBOL 2017", price:"dès 5 500 DA par jour", alt:"Renault Symbol 2017 marron"}
+  ];
+  var stage = document.querySelector(".hero-stage");
+  if (stage) {
+    var box = stage.querySelector(".hs-imgs"), dots = stage.querySelector(".hs-dots");
+    var nameEl = stage.querySelector(".hs-name"), priceEl = stage.querySelector(".hs-price");
+    var first = box.querySelector("img");
+    var imgs = slides.map(function(sl,i){
+      var im = i === 0 ? first : new Image();
+      if (i) { im.src = sl.img; im.alt = sl.alt; im.loading = "lazy"; box.appendChild(im); }
+      return im;
+    });
+    var idx = 0, timer = null;
+    var btns = slides.map(function(sl,i){
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", sl.name);
+      b.addEventListener("click", function(){ show(i); restart(); });
+      dots.appendChild(b); return b;
+    });
+    function show(i){
+      idx = i;
+      imgs.forEach(function(im,k){ im.classList.toggle("on", k === i); });
+      btns.forEach(function(b,k){ b.classList.toggle("on", k === i); });
+      nameEl.textContent = slides[i].name; priceEl.textContent = slides[i].price;
+    }
+    function restart(){
+      clearInterval(timer);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(function(){ show((idx + 1) % slides.length); }, 3800);
+    }
+    show(0); restart();
+  }
 })();
 </script>
 </body>
