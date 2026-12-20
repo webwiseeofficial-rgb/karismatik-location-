@@ -59,9 +59,10 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 
 /* Top bar */
 .topbar{background:#000;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.8rem;line-height:1.2;padding:9px 0;padding-top:calc(9px + env(safe-area-inset-top,0px))}
-.tb-track{display:flex;justify-content:center}
-.tb-group{display:flex;align-items:center;gap:28px;padding-right:28px;flex:none}
-.tb-group + .tb-group{display:none}
+.tb-track{display:flex;width:max-content;animation:tbm 42s linear infinite}
+.topbar:hover .tb-track{animation-play-state:paused}
+@keyframes tbm{to{transform:translateX(-50%)}}
+.tb-group{display:flex;align-items:center;justify-content:space-around;gap:28px;padding-right:28px;flex:none;min-width:100vw}
 .tb-group i{width:4px;height:4px;border-radius:50%;background:#6f6f75;flex:none}
 
 /* Header */
@@ -193,9 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .nav-actions{margin-left:auto}
   .b-text small{display:none}
   .b-text strong{font-size:.98rem}
-  .tb-track{justify-content:flex-start;width:max-content;animation:tbm 20s linear infinite}
-  .tb-group + .tb-group{display:flex}
-  @keyframes tbm{to{transform:translateX(-50%)}}
+  .tb-track{animation-duration:30s}
   .hero{padding:36px 0 40px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .hero-text{text-align:center}
@@ -234,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="topbar"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i></div></div></div>
+<div class="topbar" role="region" aria-label="Informations"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès 5 500 DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès 5 500 DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div></div></div>
 
 <header class="nav">
   <div class="wrap">
