@@ -191,29 +191,14 @@ section{padding:92px 0}
 @media (max-width:480px){ .btn-ic{display:none} }
 
 /* Footer */
-.site-footer{background:#000;color:#fff;padding:72px 0 calc(28px + env(safe-area-inset-bottom,0px))}
-.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:48px}
-.f-logo{color:#fff}
-.f-logo .b-logo{border-color:#fff}
-.f-brand p{color:#a9aab1;max-width:32ch;margin:18px 0 24px;font-size:.98rem}
-.btn-light{background:#fff;color:#111113;padding:12px 22px;font-size:.95rem}
-.btn-light:hover{background:#e9e9ec}
-.f-col h4{font-family:var(--body);font-size:.95rem;font-weight:600;color:#fff;margin-bottom:18px;letter-spacing:0}
-.f-col ul{list-style:none;display:grid;gap:12px}
-.f-col a{color:#a9aab1;text-decoration:none;font-size:.98rem;transition:color .2s}
-.f-col a:hover{color:#fff}
-.f-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid #242428;color:#85868d;font-size:.9rem}
-.f-bottom a{color:#a9aab1;text-decoration:none}
-.f-bottom a:hover{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0));color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* Mobile floating WhatsApp */
 .float-wa{display:none}
 
 @media (max-width:860px){
-  .site-footer{padding:52px 0 calc(92px + env(safe-area-inset-bottom,0px))}
-  .f-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
-  .f-brand{grid-column:1 / -1}
-  .f-bottom{margin-top:40px;flex-direction:column}
+  footer{padding-bottom:88px}
   .cond-grid{grid-template-columns:1fr;gap:12px}
   .cond-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:18px 18px}
   .c-v{font-size:1.2rem}
@@ -370,48 +355,10 @@ section{padding:92px 0}
   </section>
 </main>
 
-<footer class="site-footer">
+<footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-brand">
-        <a class="brand f-logo" href="#top">
-          <span class="b-logo"><img src="assets/logo.jpg" alt="" width="40" height="40"></span>
-          <span class="b-text"><strong>karismatik location</strong></span>
-        </a>
-        <p>Location de voitures avec réservation sur WhatsApp. Livraison possible aux aéroports d'Oran et de Tlemcen.</p>
-        <a class="btn btn-light wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">Réserver sur WhatsApp</a>
-      </div>
-      <div class="f-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#flotte">Nos voitures</a></li>
-          <li><a href="#kilometrage">Kilométrage</a></li>
-          <li><a href="#conditions">Conditions</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="f-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+213555675984">0555 67 59 84</a></li>
-          <li><a class="wa-link" href="#" data-msg="Bonjour Karismatik Location,">WhatsApp +213 793 998 288</a></li>
-          <li><a href="https://maps.app.goo.gl/UpbD6zwtLasuFHd78?g_st=ic" target="_blank" rel="noopener">Google Maps</a></li>
-        </ul>
-      </div>
-      <div class="f-col">
-        <h4>Suivez-nous</h4>
-        <ul>
-          <li><a href="https://www.facebook.com/share/1AW7rV5Pna/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/karismatik__location?fqnt=MWR1cWxuc2ltbmN2dg==" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@karismatik_location?_r=1&_t=ZS-9CLLuQy1aEL" target="_blank" rel="noopener">TikTok</a></li>
-          <li><a href="https://snapchat.com/t/V3Hlxqh9" target="_blank" rel="noopener">Snapchat</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="f-bottom">
-      <span>© 2026 Karismatik Location. Tous droits réservés.</span>
-      <a href="#top">Retour en haut</a>
-    </div>
+    <span>© 2026 Karismatik Location</span>
+    <span>Livraison aéroports d'Oran et de Tlemcen</span>
   </div>
 </footer>
 
