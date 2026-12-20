@@ -60,7 +60,7 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 /* Top bar */
 .topbar{background:#000;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.8rem;line-height:1.2;padding:9px 0;padding-top:calc(9px + env(safe-area-inset-top,0px))}
 .tb-track{display:flex;width:max-content;animation:tbm 42s linear infinite}
-.topbar:hover .tb-track{animation-play-state:paused}
+@media (hover:hover){.topbar:hover .tb-track{animation-play-state:paused}}
 @keyframes tbm{to{transform:translateX(-50%)}}
 .tb-group{display:flex;align-items:center;justify-content:space-around;gap:28px;padding-right:28px;flex:none;min-width:100vw}
 .tb-group i{width:4px;height:4px;border-radius:50%;background:#6f6f75;flex:none}
@@ -107,7 +107,7 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 .hc{overflow:hidden}
 .hc-track{display:grid;gap:16px;animation:hc-up var(--t,36s) linear infinite;will-change:transform}
 .hc.down .hc-track{animation-name:hc-down}
-.hero-cols:hover .hc-track{animation-play-state:paused}
+@media (hover:hover){.hero-cols:hover .hc-track{animation-play-state:paused}}
 @keyframes hc-up{to{transform:translateY(calc(-50% - 8px))}}
 @keyframes hc-down{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
 .pcard{position:relative;display:block;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px -18px rgba(0,0,0,.3)}
@@ -225,7 +225,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .cond dd{font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .hc-track,.tb-track{animation:none!important}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
