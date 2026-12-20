@@ -50,8 +50,11 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 .btn-line:hover{border-color:#111113}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 
+/* Top bar */
+.topbar{background:#000;color:#fff;font-size:.86rem;text-align:center;line-height:1.4;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+
 /* Nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
 .brand span{color:var(--gold);font-weight:500;margin-left:8px}
@@ -142,12 +145,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .hero-logo{max-width:440px}
   .nav ul{display:none}
-  .fleet{grid-template-columns:1fr}
+  .fleet{grid-template-columns:repeat(2,1fr);gap:16px}
   .km-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
   section{padding:68px 0}
   .float-wa{display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0));box-shadow:0 8px 30px rgba(0,0,0,.28)}
   footer{padding-bottom:92px}
   .cond dd{font-size:1.4rem}
+}
+@media (max-width:560px){
+  .fleet{gap:12px}
+  .car-stage{aspect-ratio:4/3;padding:8px}
+  .car-body{padding:14px 12px 14px;gap:12px}
+  .car-top{flex-direction:column;align-items:flex-start;gap:2px}
+  .car h3{font-size:1.35rem}
+  .car-meta{font-size:.82rem}
+  .swatches{gap:8px;flex-wrap:wrap}
+  .swatches span.lbl{min-width:0;flex-basis:100%;font-size:.82rem}
+  .sw{width:26px;height:26px}
+  .tiers{grid-template-columns:1fr}
+  .tier{display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px;text-align:left}
+  .tier + .tier{border-left:0;border-top:1px solid var(--line)}
+  .tier b{font-size:1.15rem;order:2}
+  .tier small{font-size:.8rem}
+  .car .btn{padding:12px 8px;font-size:.86rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -156,6 +176,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+
+<div class="topbar">300 km par jour inclus. Livraison aux aéroports d'Oran et de Tlemcen.</div>
 
 <header class="nav">
   <div class="wrap">
