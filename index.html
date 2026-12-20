@@ -27,7 +27,7 @@
   --streak:#f1e13b;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --wrap:1120px;
+  --wrap:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -50,41 +50,74 @@ h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
 .btn-line:hover{border-color:#111113}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 
-/* Top bar */
-.topbar{background:#000;color:#fff;font-size:.86rem;text-align:center;line-height:1.4;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 
 /* Nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
-.brand span{color:var(--gold);font-weight:500;margin-left:8px}
-.nav ul{display:flex;gap:28px;list-style:none}
-.nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s}
-.nav ul a:hover{color:var(--text)}
 .nav .btn{padding:10px 20px;font-size:.92rem}
 
-.brand img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+
+/* Top bar */
+.topbar{background:#000;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.95rem;padding:13px 0;padding-top:calc(13px + env(safe-area-inset-top,0px))}
+.tb-track{display:flex;justify-content:center}
+.tb-group{display:flex;align-items:center;gap:36px;padding-right:36px;flex:none}
+.tb-group + .tb-group{display:none}
+.tb-group i{width:5px;height:5px;border-radius:50%;background:#6f6f75;flex:none}
+
+/* Header */
+.nav .wrap{height:84px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.b-logo{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #111113;flex:none;background:#111}
+.b-logo img{width:100%;height:100%;object-fit:cover}
+.b-text{display:flex;flex-direction:column;line-height:1.15}
+.b-text strong{font-size:1.3rem;font-weight:700;letter-spacing:-.03em}
+.b-text small{font-size:.86rem;color:var(--muted)}
+.pills{display:flex;gap:4px}
+.pills a{padding:12px 22px;border-radius:999px;text-decoration:none;color:#3a3a40;font-weight:500;font-size:1rem;transition:background .2s,color .2s}
+.pills a:hover{background:#f1f1f3}
+.pills a.on{background:#efeff1;color:#111113}
+.nav-actions{display:flex;align-items:center;gap:10px;flex:none}
+.btn-ic{width:48px;height:48px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center;transition:background .2s}
+.btn-ic:hover{background:#2c2c30}
+.btn-ic svg{width:20px;height:20px;fill:currentColor}
+.nav .btn{padding:13px 24px}
 
 /* Hero */
-.hero{padding:56px 0 84px}
-.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
-.hero h1{font-size:clamp(2.7rem,5.6vw,4.7rem);max-width:13ch}
-.hero p{max-width:44ch;margin:22px 0 30px;color:var(--muted);font-size:1.1rem}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-facts{display:flex;margin-top:38px;border-top:1px solid var(--line)}
-.hero-facts div{flex:1;padding:16px 14px 0 0}
-.hero-facts div + div{border-left:1px solid var(--line);padding-left:16px}
-.hero-facts b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.15}
-.hero-facts small{color:var(--muted);font-size:.85rem}
-.hero-stage{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#f7f7f9 0%,#dcdee3 100%);box-shadow:0 40px 70px -36px rgba(0,0,0,.4)}
-.hs-imgs img{position:absolute;left:5%;top:7%;width:90%;height:68%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .7s}
-.hs-imgs img.on{opacity:1}
-.hs-dots{position:absolute;top:18px;right:18px;display:flex;gap:6px}
-.hs-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#b9bbc2;cursor:pointer;transition:width .25s,background .25s}
-.hs-dots button.on{width:24px;background:#111113}
-.hs-cap{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(0,0,0,.14);padding-top:14px}
-.hs-name{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1}
-.hs-price{color:var(--muted);font-size:.95rem}
+.hero{background:var(--panel);padding:56px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--body);font-weight:800;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.98;letter-spacing:-.055em}
+.h-badge{display:inline-block;vertical-align:middle;width:.95em;height:.95em;border-radius:50%;margin-left:.16em;overflow:hidden;background:#111;box-shadow:0 12px 30px -8px rgba(0,0,0,.35);transform:translateY(-.06em)}
+.h-badge img{width:100%;height:100%;object-fit:cover}
+.hero p{max-width:30em;margin:26px 0 34px;color:var(--muted);font-size:1.18rem;line-height:1.65}
+.hero-cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.btn-arrow{background:#111113;color:#fff;padding:9px 9px 9px 30px;font-size:1.1rem;gap:22px;box-shadow:0 20px 30px -16px rgba(0,0,0,.5)}
+.btn-arrow:hover{background:#2c2c30}
+.btn-arrow .ar{width:50px;height:50px;border-radius:50%;background:#fff;color:#111113;display:grid;place-items:center;flex:none}
+.link-u{font-weight:500;font-size:1.1rem;text-decoration:none;border-bottom:2px solid #cfcfd4;padding-bottom:3px;transition:border-color .2s}
+.link-u:hover{border-color:#111113}
+.hero-proof{display:flex;align-items:center;gap:16px;margin-top:46px}
+.avatars{display:flex;flex:none}
+.avatars img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--panel)}
+.avatars img + img{margin-left:-16px}
+.hero-proof b{display:block;font-size:1.15rem;font-weight:700;line-height:1.3}
+.hero-proof small{color:var(--muted);font-size:.95rem}
+
+.hero-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.hc{overflow:hidden}
+.hc-track{display:grid;gap:16px;animation:hc-up var(--t,36s) linear infinite;will-change:transform}
+.hc.down .hc-track{animation-name:hc-down}
+.hero-cols:hover .hc-track{animation-play-state:paused}
+@keyframes hc-up{to{transform:translateY(calc(-50% - 8px))}}
+@keyframes hc-down{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
+.pcard{position:relative;display:block;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px -18px rgba(0,0,0,.3)}
+.pimg{aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;padding:10px 6px 60px;background:linear-gradient(180deg,#fff 0%,#eeeef1 100%)}
+.pimg img{width:100%;height:auto;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ppill{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:7px 7px 7px 16px;box-shadow:0 6px 18px -8px rgba(0,0,0,.3)}
+.ppill span.t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ppill b{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppill em{font-style:normal;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.parrow{width:34px;height:34px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center;flex:none}
+.parrow svg{width:16px;height:16px}
 
 /* Sections */
 section{padding:92px 0}
@@ -149,29 +182,42 @@ section{padding:92px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0));color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+@media (max-width:480px){ .btn-ic{display:none} }
+
 /* Mobile floating WhatsApp */
 .float-wa{display:none}
 
 @media (max-width:860px){
-  .hero{padding:34px 0 56px}
+  .nav .wrap{height:68px}
+  .pills{display:none}
+  .nav-actions{margin-left:auto}
+  .b-text small{display:none}
+  .b-text strong{font-size:1.12rem}
+  .tb-track{justify-content:flex-start;width:max-content;animation:tbm 20s linear infinite}
+  .tb-group + .tb-group{display:flex}
+  @keyframes tbm{to{transform:translateX(-50%)}}
+  .hero{padding:36px 0 40px}
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .hero-text{text-align:center}
-  .hero h1,.hero p{margin-inline:auto}
-  .hero p{margin-top:18px}
-  .hero-cta{flex-direction:column;align-items:stretch}
-  .hero-cta .btn,.contact-cta .btn,.deliver .btn,.car .btn{text-align:center;justify-content:center}
-  .hero-facts{text-align:center}
-  .hero-facts div{padding:16px 6px 0}
-  .hero-facts div + div{padding-left:6px}
-  .hero-facts b{font-size:1.1rem}
-  .hs-cap{left:18px;right:18px;bottom:16px}
-  .hs-name{font-size:1.4rem}
+  .hero p{margin:20px auto 28px}
+  .hero-cta{flex-direction:column;gap:20px;justify-content:center}
+  .btn-arrow{width:100%;justify-content:space-between}
+  .hero-proof{flex-direction:column;gap:12px;justify-content:center;text-align:center;margin-top:34px}
+  .hero-cols{height:440px;gap:10px}
+  .hc-track{gap:10px}
+  .pcard{border-radius:16px}
+  .pimg{padding:8px 4px 46px}
+  .ppill{left:5px;right:5px;bottom:5px;padding:5px 5px 5px 10px}
+  .ppill em{display:none}
+  .ppill b{font-size:.74rem}
+  .parrow{width:26px;height:26px}
+  .parrow svg{width:13px;height:13px}
+  .contact-cta .btn,.deliver .btn,.car .btn{text-align:center;justify-content:center}
   .deliver .wrap{flex-direction:column;text-align:center}
   .deliver .lead{margin-inline:auto}
   .deliver .btn{width:100%}
   .contact-cta{align-items:stretch;text-align:center}
   .contact-cta .lead{margin-inline:auto}
-  .nav ul{display:none}
   .fleet{grid-template-columns:1fr}
   .km-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
   section{padding:68px 0}
@@ -180,6 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .cond dd{font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){
+  .hc-track,.tb-track{animation:none!important}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
@@ -187,42 +234,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="topbar">300 km par jour inclus. Livraison aux aéroports d'Oran et de Tlemcen.</div>
+<div class="topbar"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i></div></div></div>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="36" height="36">KARISMATIK<span>LOCATION</span></a>
-    <ul>
-      <li><a href="#flotte">Nos voitures</a></li>
-      <li><a href="#kilometrage">Kilométrage</a></li>
-      <li><a href="#conditions">Conditions</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">WhatsApp</a>
+    <a class="brand" href="#top">
+      <span class="b-logo"><img src="assets/logo.jpg" alt="" width="46" height="46"></span>
+      <span class="b-text"><strong>karismatik location</strong><small>Location de voitures</small></span>
+    </a>
+    <nav class="pills" aria-label="Navigation">
+      <a href="#top" data-s="top" class="on">Accueil</a>
+      <a href="#flotte" data-s="flotte">Nos voitures</a>
+      <a href="#kilometrage" data-s="kilometrage">Kilométrage</a>
+      <a href="#conditions" data-s="conditions">Conditions</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-ic" href="tel:+213555675984" aria-label="Appeler Karismatik Location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></a>
+      <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">WhatsApp</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+  <div class="hero" id="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Choisissez votre voiture. Réservez sur WhatsApp.</h1>
-        <p>Berlines et SUV récents, tarifs clairs dès 5 500 DA par jour, livraison possible aux aéroports d'Oran et de Tlemcen.</p>
+        <h1>Karismatik<span class="h-badge"><img src="assets/logo.jpg" alt="" width="120" height="120"></span><br>location</h1>
+        <p>Berlines et SUV récents, tarifs clairs dès 5 500 DA par jour. Choisissez votre voiture et réservez directement sur WhatsApp.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg>Réserver sur WhatsApp</a>
-          <a class="btn btn-line" href="#flotte">Voir les voitures</a>
+          <a class="btn btn-arrow wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">Réserver sur WhatsApp<span class="ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="link-u" href="#flotte">Voir les voitures</a>
         </div>
-        <div class="hero-facts">
-          <div><b>300 km</b><small>par jour inclus</small></div>
-          <div><b>Oran, Tlemcen</b><small>livraison aéroport</small></div>
-          <div><b>WhatsApp</b><small>réservation directe</small></div>
+        <div class="hero-proof">
+          <div class="avatars" aria-hidden="true"><img src="assets/roewe-i5-gris.jpg" alt=""><img src="assets/livan-noir.jpg" alt=""><img src="assets/tipo-gris.jpg" alt=""></div>
+          <div><b>4 modèles disponibles</b><small>300 km par jour inclus, livraison aux aéroports</small></div>
         </div>
       </div>
-      <div class="hero-stage" aria-label="Aperçu de la flotte">
-        <div class="hs-imgs"><img class="on" src="assets/roewe-i5-gris.jpg" alt="Roewe i5 2026 grise" fetchpriority="high"></div>
-        <div class="hs-dots"></div>
-        <div class="hs-cap"><b class="hs-name">ROEWE i5 2026</b><span class="hs-price">dès 9 000 DA par jour</span></div>
-      </div>
+      <div class="hero-cols" id="heroCols"></div>
     </div>
   </div>
 
@@ -378,42 +427,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     fleet.appendChild(el);
   });
 
-  var slides = [
-    {img:"assets/roewe-i5-gris.jpg", name:"ROEWE i5 2026", price:"dès 9 000 DA par jour", alt:"Roewe i5 2026 grise"},
-    {img:"assets/livan-noir.jpg", name:"LIVAN 2026", price:"dès 9 000 DA par jour", alt:"Livan 2026 noire"},
-    {img:"assets/tipo-gris.jpg", name:"FIAT TIPO 2025", price:"dès 9 000 DA par jour", alt:"Fiat Tipo 2025 grise"},
-    {img:"assets/symbol-marron.jpg", name:"RENAULT SYMBOL 2017", price:"dès 5 500 DA par jour", alt:"Renault Symbol 2017 marron"}
-  ];
-  var stage = document.querySelector(".hero-stage");
-  if (stage) {
-    var box = stage.querySelector(".hs-imgs"), dots = stage.querySelector(".hs-dots");
-    var nameEl = stage.querySelector(".hs-name"), priceEl = stage.querySelector(".hs-price");
-    var first = box.querySelector("img");
-    var imgs = slides.map(function(sl,i){
-      var im = i === 0 ? first : new Image();
-      if (i) { im.src = sl.img; im.alt = sl.alt; im.loading = "lazy"; box.appendChild(im); }
-      return im;
-    });
-    var idx = 0, timer = null;
-    var btns = slides.map(function(sl,i){
-      var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("aria-label", sl.name);
-      b.addEventListener("click", function(){ show(i); restart(); });
-      dots.appendChild(b); return b;
-    });
-    function show(i){
-      idx = i;
-      imgs.forEach(function(im,k){ im.classList.toggle("on", k === i); });
-      btns.forEach(function(b,k){ b.classList.toggle("on", k === i); });
-      nameEl.textContent = slides[i].name; priceEl.textContent = slides[i].price;
+
+  // Hero columns
+  var cols = document.getElementById("heroCols");
+  if (cols) {
+    var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    function P(img,name,full,color,price){ return {img:"assets/"+img+".jpg", name:name, price:price, msg:"Bonjour Karismatik Location, je souhaite réserver la "+full+" ("+color+"). Dates de location : "}; }
+    var c = {
+      rg:P("roewe-i5-gris","ROEWE i5","ROEWE i5 2026","Gris","dès 9 000 DA"),
+      rb:P("roewe-i5-blanc","ROEWE i5","ROEWE i5 2026","Blanc","dès 9 000 DA"),
+      lg:P("livan-gris","LIVAN","LIVAN 2026","Gris","dès 9 000 DA"),
+      ln:P("livan-noir","LIVAN","LIVAN 2026","Noir","dès 9 000 DA"),
+      tg:P("tipo-gris","FIAT TIPO","FIAT TIPO 2025","Gris","dès 9 000 DA"),
+      tn:P("tipo-noir","FIAT TIPO","FIAT TIPO 2025","Noir","dès 9 000 DA"),
+      sm:P("symbol-marron","SYMBOL","RENAULT SYMBOL 2017","Marron","dès 5 500 DA")
+    };
+    var columns = [
+      {dir:"up",   t:38, items:[c.rg,c.tn,c.sm]},
+      {dir:"down", t:44, items:[c.ln,c.rb,c.tg]},
+      {dir:"up",   t:41, items:[c.lg,c.sm,c.tn]}
+    ];
+    function card(it, hidden){
+      return '<a class="pcard" href="'+waUrl(it.msg)+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+'>' +
+        '<div class="pimg"><img src="'+it.img+'" alt="'+(hidden?'':it.name)+'" loading="lazy"></div>' +
+        '<span class="ppill"><span class="t"><b>'+it.name+'</b><em>'+it.price+'</em></span><span class="parrow">'+arrowSvg+'</span></span></a>';
     }
-    function restart(){
-      clearInterval(timer);
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      timer = setInterval(function(){ show((idx + 1) % slides.length); }, 3800);
-    }
-    show(0); restart();
+    cols.innerHTML = columns.map(function(col){
+      var one = col.items.map(function(it){return card(it,false);}).join("");
+      var two = col.items.map(function(it){return card(it,true);}).join("");
+      return '<div class="hc '+col.dir+'"><div class="hc-track" style="--t:'+col.t+'s">'+one+two+'</div></div>';
+    }).join("");
   }
+
+  // Scroll spy for nav pills
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".pills a"));
+  var targets = pills.map(function(a){ var id=a.dataset.s; return id==="top" ? document.getElementById("hero") : document.getElementById(id); });
+  function spy(){
+    var y = window.scrollY + 140, cur = 0;
+    targets.forEach(function(t,i){ if (t && t.offsetTop <= y) cur = i; });
+    pills.forEach(function(a,i){ a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, {passive:true}); spy();
 })();
 </script>
 </body>
