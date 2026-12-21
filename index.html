@@ -129,7 +129,7 @@ section{padding:92px 0}
 .fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .car{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .car-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#f4f4f6 0%,#e2e4e8 100%);display:flex;align-items:center;justify-content:center;padding:14px}
-.car-stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
+.car-stage img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
 .car-stage img.swap{opacity:0}
 .car-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
 .car-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
