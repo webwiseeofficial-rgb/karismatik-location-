@@ -127,25 +127,28 @@ section{padding:92px 0}
 
 /* Fleet */
 .fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.car{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.car-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#f4f4f6 0%,#e2e4e8 100%);display:flex;align-items:center;justify-content:center;padding:14px}
+.car{background:#fff;border:1px solid #ebebee;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -38px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.car:hover{transform:translateY(-4px);box-shadow:0 38px 70px -36px rgba(0,0,0,.34)}}
+.car-stage{position:relative;aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
 .car-stage img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
 .car-stage img.swap{opacity:0}
 .car-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
 .car-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.car h3{font-size:2rem}
-.car-meta{color:var(--muted);font-size:.95rem}
+.car h3{font-family:var(--body);font-weight:800;letter-spacing:-.045em;font-size:1.8rem;line-height:1}
+.car-meta{color:var(--muted);font-size:.85rem;border:1px solid #e4e4e7;border-radius:999px;padding:4px 12px}
 .swatches{display:flex;align-items:center;gap:12px}
 .swatches span.lbl{color:var(--muted);font-size:.92rem;min-width:84px}
 .sw{width:30px;height:30px;border-radius:50%;border:2px solid #d0d0d5;cursor:pointer;padding:0;background:var(--c);transition:border-color .2s,transform .15s}
 .sw:hover{transform:scale(1.08)}
 .sw[aria-pressed="true"]{border-color:#111113;box-shadow:0 0 0 3px #fff,0 0 0 4px #111113}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tier{padding:14px 10px;text-align:center}
-.tier + .tier{border-left:1px solid var(--line)}
-.tier b{display:block;font-family:var(--display);font-size:1.55rem;font-weight:600;color:var(--gold-soft);line-height:1.1}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f6f7;border-radius:16px}
+.tier{padding:15px 8px;text-align:center}
+.tier + .tier{border-left:1px solid #e4e4e8}
+.tier b{display:block;white-space:nowrap;font-weight:700;font-size:1.25rem;letter-spacing:-.035em;color:#111113;line-height:1.15}
 .tier small{color:var(--muted);font-size:.82rem}
 .car .btn{width:100%;margin-top:auto}
+.car .btn-arrow{justify-content:center;position:relative;padding:9px 68px;font-size:1rem;box-shadow:0 16px 26px -16px rgba(0,0,0,.5)}
+.car .btn-arrow .ar{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
 .note{margin-top:22px;color:var(--muted);font-size:.92rem}
 
 /* Mileage */
@@ -215,7 +218,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero-text{text-align:center}
   .hero p{margin:20px auto 28px}
   .hero-cta{flex-direction:column;gap:20px;justify-content:center}
-  .btn-arrow{width:100%;justify-content:space-between}
+  .btn-arrow{width:100%;justify-content:center;position:relative;padding:9px 68px;text-align:center}
+  .btn-arrow .ar{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+  .car .btn-arrow{padding:8px 58px;font-size:.9rem;white-space:nowrap}
+  .car .btn-arrow .ar{width:42px;height:42px;right:8px}
+  .tier b{font-size:1.05rem}
   .hero-proof{flex-direction:column;gap:12px;justify-content:center;text-align:center;margin-top:34px}
   .hero-cols{height:440px;gap:10px}
   .hc-track{gap:10px}
@@ -413,7 +420,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         '<div class="car-top"><h3>'+car.name+'</h3><span class="car-meta">'+car.meta+'</span></div>' +
         swHtml +
         '<div class="tiers">'+tiersHtml+'</div>' +
-        '<a class="btn btn-gold book" href="#" target="_blank" rel="noopener">Réserver sur WhatsApp</a>' +
+        '<a class="btn btn-arrow book" href="#" target="_blank" rel="noopener">Réserver sur WhatsApp<span class="ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>' +
       '</div>';
 
     var img = el.querySelector("img"), book = el.querySelector(".book"), cname = el.querySelector(".cname");
