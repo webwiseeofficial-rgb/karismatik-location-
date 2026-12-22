@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Karismatik, tableau de bord</title><link rel="icon" href="../assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;lin
 .bar .t{height:9px;border-radius:9px;background:#f0f0f2;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px;background:#111}.bar b{font-variant-numeric:tabular-nums}
 .leg{display:flex;gap:18px;font-size:.85rem;color:var(--mut);margin-bottom:8px}.leg s{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
 .empty{color:var(--mut);padding:16px 0;text-align:center}svg.ch{width:100%;height:auto;display:block}
-.cars{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.cc{padding:0;overflow:hidden}.cc.off{opacity:.55}
+.cars{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}.mtop{display:none}.cc{padding:0;overflow:hidden}.cc.off{opacity:.55}
 .im{aspect-ratio:16/10;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line)}.im img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
 .bd{padding:18px 20px 20px;display:grid;gap:12px}.bd h4{font-size:1.25rem;letter-spacing:-.04em;font-weight:800}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pill{border:1px solid #e4e4e7;border-radius:999px;padding:3px 11px;font-size:.8rem;color:var(--mut)}.pr{background:#f6f6f7;border-radius:12px;padding:10px 12px;font-weight:700;letter-spacing:-.02em;font-size:.95rem}
@@ -45,7 +45,23 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;lin
 .cr{display:grid;grid-template-columns:1fr 54px 1.4fr auto;gap:8px;align-items:center;background:#f6f6f7;border-radius:14px;padding:10px;margin-bottom:8px}.cr input[type=color]{width:54px;height:42px;padding:3px;border:1px solid #d9d9de;border-radius:10px;background:#fff}
 .up{display:flex;align-items:center;gap:8px;min-width:0}.up img{width:54px;height:40px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #e4e4e7}.up input{font-size:.78rem;max-width:150px}
 .hint{font-size:.8rem;color:var(--mut);margin:6px 0 12px}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;font-weight:500}
-@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 14px;overflow-x:auto}.br{padding:0 8px 0 0}.br small,.sp,.me{display:none}.nv{width:auto;padding:9px 14px;white-space:nowrap}.c2,.f2,.f3{grid-template-columns:1fr}.k{grid-template-columns:1fr 1fr}.cr{grid-template-columns:1fr 54px}.up{grid-column:1/-1}}
+@media(max-width:900px){
+#app{display:block}
+.mtop{display:flex;align-items:center;gap:10px;margin-bottom:18px}.mtop img{width:36px;height:36px;border-radius:50%;border:1.5px solid #111;object-fit:cover}.mtop b{letter-spacing:-.03em;font-size:1.05rem}
+aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:40;flex-direction:row;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(10,10,11,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #222}
+.br,.sp,.me{display:none}
+.nv{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:.68rem;border-radius:14px;text-align:center;min-width:0}.nv svg{width:21px;height:21px}
+main{padding:18px 16px calc(92px + env(safe-area-inset-bottom,0px))}
+.top{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:18px}h2{font-size:1.75rem}
+.seg{display:flex}.seg button{flex:1;padding:10px 6px}#add{width:100%;padding:14px}
+.grid{gap:12px}.mt{margin-top:12px}.c2,.f2{grid-template-columns:1fr}.f3{grid-template-columns:1fr 1fr 1fr}
+.k{grid-template-columns:1fr 1fr}.kpi b{font-size:1.9rem}.bar{grid-template-columns:1fr auto;gap:5px 12px}.bar span:first-child{white-space:normal}.bar b{grid-column:2;grid-row:1}.bar .t{grid-column:1/-1}
+.card{padding:18px;border-radius:20px}.card.cc{padding:0}.acts{display:grid;grid-template-columns:44px 44px 1fr 1fr;gap:8px}.acts .btn{padding:10px 4px;text-align:center}.cars{grid-template-columns:1fr}.btn.sm{padding:10px 16px}.in{font-size:16px}
+#md{padding:0;place-items:end center}.mb{width:100%;max-height:92vh;border-radius:26px 26px 0 0;padding:22px 18px calc(16px + env(safe-area-inset-bottom,0px))}
+.cr{grid-template-columns:1fr 54px 44px;grid-template-areas:"n c x" "u u u"}.cr .cn{grid-area:n}.cr .ccol{grid-area:c}.cr .cx{grid-area:x;padding:0;width:44px;height:42px}.cr .up{grid-area:u}.up input{max-width:none;flex:1;font-size:.85rem}
+.mact{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:#fff;padding:12px 0 4px;margin-top:10px!important}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);text-align:center}#login{padding:16px}
+}
 </style></head><body>
 <div id="login"><form class="lg" id="lgForm"><img src="../assets/logo.jpg" alt=""><h1>Karismatik Location</h1><p>Connectez-vous pour gérer votre site</p>
 <div class="fld"><label>E-mail</label><input class="in" type="email" id="em" autocomplete="username" required></div>
@@ -60,6 +76,7 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;lin
 <div class="sp"></div><div class="me" id="me"></div>
 <button class="nv" id="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Déconnexion</button></aside>
 <main>
+<div class="mtop"><img src="../assets/logo.jpg" alt=""><b>karismatik</b></div>
 <section id="t-stats"><div class="top"><div><h2>Statistiques</h2><p>Ce qui se passe sur votre site</p></div><div class="seg" id="seg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">90 jours</button></div></div>
 <div class="grid k" id="kpis"></div>
 <div class="card mt"><h3>Activité par jour</h3><div class="leg"><span><s style="background:#111"></s>Visiteurs</span><span><s style="background:#16a34a"></s>Clics WhatsApp</span></div><div id="chart"></div></div>
@@ -71,11 +88,11 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;lin
 <div id="md" hidden><div class="mb"><h3 id="mt">Ajouter une voiture</h3>
 <div class="f2"><div class="fld"><label>Nom</label><input class="in" id="fN" placeholder="ex : FIAT TIPO"></div><div class="fld"><label>Année</label><input class="in" id="fY" placeholder="2026"></div></div>
 <div class="fld"><label>Détails (facultatif)</label><input class="in" id="fM" placeholder="ex : 2017, 1.6 essence"></div>
-<div class="f3"><div class="fld"><label>1 à 3 jours (DA)</label><input class="in" id="p1" type="number" min="0"></div><div class="fld"><label>3 à 7 jours (DA)</label><input class="in" id="p2" type="number" min="0"></div><div class="fld"><label>+ 10 jours (DA)</label><input class="in" id="p3" type="number" min="0"></div></div>
+<div class="hint" style="margin-top:0">Prix par jour, en dinars (DA)</div><div class="f3"><div class="fld"><label>1 à 3 jours</label><input class="in" id="p1" type="number" inputmode="numeric" min="0"></div><div class="fld"><label>3 à 7 jours</label><input class="in" id="p2" type="number" inputmode="numeric" min="0"></div><div class="fld"><label>+ 10 jours</label><input class="in" id="p3" type="number" inputmode="numeric" min="0"></div></div>
 <label style="font-size:.82rem;color:var(--mut);font-weight:500">Couleurs et photos</label><div class="hint">Photo de la voiture en 3/4 face, sur fond blanc. Elle est réduite automatiquement.</div>
 <div id="cols"></div><button class="btn ghost sm" id="addC" type="button">+ Ajouter une couleur</button>
 <div class="row" style="margin-top:20px"><label class="row" style="gap:12px"><span class="tg"><input type="checkbox" id="fA" checked><s></s></span>Visible sur le site</label></div>
-<div class="err" id="mErr"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="cancel" type="button">Annuler</button><button class="btn" id="save" type="button">Enregistrer</button></div></div></div>
+<div class="err" id="mErr"></div><div class="row mact" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="cancel" type="button">Annuler</button><button class="btn" id="save" type="button">Enregistrer</button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../config.js"></script>
@@ -92,6 +109,7 @@ $("#out").onclick=()=>sb.auth.signOut();
 let shown=null;function show(s){const k=s?s.user.id||s.user.email:null;if(k===shown)return;shown=k;$("#login").hidden=!!s;$("#app").hidden=!s;if(s){$("#me").textContent=s.user.email;tab(cur)}}
 function tab(t){cur=t;$$(".nv[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("#t-stats").hidden=t!=="stats";$("#t-cars").hidden=t!=="cars";t==="stats"?loadStats():loadCars()}
 $$(".nv[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur==="stats"&&!$("#app").hidden)chart(lastRows)},150)});
 $$("#seg button").forEach(b=>b.onclick=()=>{days=+b.dataset.d;$$("#seg button").forEach(x=>x.classList.toggle("on",x===b));loadStats()});
 
 async function loadStats(){const {data,error}=await sb.rpc("dashboard_stats",{p_days:days});if(error)return toast("Erreur : "+error.message);stats(data)}
@@ -101,8 +119,8 @@ $("#kpis").innerHTML=[["Visiteurs uniques",fmt(v),days+" derniers jours"],["Page
 chart(d.by_day||[]);
 bars("#bCar",d.by_car);bars("#bSrc",d.by_source);bars("#bDev",(d.by_device||[]).map(r=>({...r,label:{mobile:"Mobile",tablet:"Tablette",desktop:"Ordinateur"}[r.label]||r.label})));bars("#bRef",d.by_referrer)}
 function bars(el,rows){rows=rows||[];const m=Math.max(1,...rows.map(r=>r.n));$(el).innerHTML=rows.length?rows.map(r=>`<div class="bar"><span title="${esc(r.label)}">${esc(r.label)}</span><div class="t"><u style="width:${Math.max(3,r.n/m*100)}%"></u></div><b>${fmt(r.n)}</b></div>`).join(""):'<div class="empty">Pas encore de données</div>'}
-function chart(rows){const map={};rows.forEach(r=>map[r.day]=r);const L=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("sv-SE");L.push({k,v:(map[k]||{}).visitors||0,w:(map[k]||{}).whatsapp||0})}
-const W=800,H=250,l=34,b=28,t=10,max=Math.max(2,...L.map(x=>Math.max(x.v,x.w))),X=i=>l+i*(W-l-6)/Math.max(1,L.length-1),Y=n=>t+(H-t-b)*(1-n/max);
+let lastRows=[];function chart(rows){lastRows=rows;const map={};rows.forEach(r=>map[r.day]=r);const L=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("sv-SE");L.push({k,v:(map[k]||{}).visitors||0,w:(map[k]||{}).whatsapp||0})}
+const W=Math.max(300,Math.round($("#chart").clientWidth)||800),H=W<520?200:250,l=34,b=28,t=10,max=Math.max(2,...L.map(x=>Math.max(x.v,x.w))),X=i=>l+i*(W-l-6)/Math.max(1,L.length-1),Y=n=>t+(H-t-b)*(1-n/max);
 const path=k=>L.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x[k]).toFixed(1)).join(" ");
 let g="";for(let i=0;i<=4;i++){const n=Math.round(max*i/4),y=Y(n);g+=`<line x1="${l}" x2="${W}" y1="${y}" y2="${y}" stroke="#ececf0"/><text x="${l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8b8c93">${n}</text>`}
 const lab=[0,Math.floor((L.length-1)/2),L.length-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?"start":i===L.length-1?"end":"middle"}" font-size="11" fill="#8b8c93">${L[i].k.slice(8)}/${L[i].k.slice(5,7)}</text>`).join("");
@@ -120,7 +138,7 @@ $("#cars").onchange=async e=>{const id=e.target.dataset.a;if(!id)return;const {e
 
 function open(c){edit=c||null;$("#mt").textContent=c?"Modifier la voiture":"Ajouter une voiture";$("#fN").value=c?c.name:"";$("#fY").value=c?c.year||"":"";$("#fM").value=c?c.meta||"":"";$("#p1").value=c?c.price_1:"";$("#p2").value=c?c.price_2:"";$("#p3").value=c?c.price_3:"";$("#fA").checked=c?c.active:true;
 cols=c&&c.colors&&c.colors.length?c.colors.map(x=>({name:x.name,hex:x.hex||"#888888",url:x.image_url,file:null})):[{name:"",hex:"#8b8f96",url:"",file:null}];$("#mErr").textContent="";drawCols();$("#md").hidden=false}
-function drawCols(){$("#cols").innerHTML=cols.map((x,i)=>`<div class="cr"><input class="in" data-k="name" data-i="${i}" placeholder="Couleur (ex : Noir)" value="${esc(x.name)}"><input type="color" data-k="hex" data-i="${i}" value="${esc(x.hex)}"><div class="up">${x.file||x.url?`<img src="${esc(x.file?URL.createObjectURL(x.file):img(x.url))}" alt="">`:""}<input type="file" accept="image/*" data-k="file" data-i="${i}"></div><button class="btn danger sm" type="button" data-r="${i}" ${cols.length<2?"disabled":""}>×</button></div>`).join("")}
+function drawCols(){$("#cols").innerHTML=cols.map((x,i)=>`<div class="cr"><input class="in cn" data-k="name" data-i="${i}" placeholder="Couleur (ex : Noir)" value="${esc(x.name)}"><input class="ccol" type="color" data-k="hex" data-i="${i}" value="${esc(x.hex)}"><div class="up">${x.file||x.url?`<img src="${esc(x.file?URL.createObjectURL(x.file):img(x.url))}" alt="">`:""}<input type="file" accept="image/*" data-k="file" data-i="${i}"></div><button class="btn danger sm cx" type="button" data-r="${i}" ${cols.length<2?"disabled":""}>×</button></div>`).join("")}
 $("#cols").oninput=e=>{const t=e.target,i=t.dataset.i;if(i==null)return;if(t.dataset.k==="file"){cols[i].file=t.files[0]||null;drawCols()}else cols[i][t.dataset.k]=t.value};
 $("#cols").onclick=e=>{const b=e.target.closest("[data-r]");if(b){cols.splice(+b.dataset.r,1);drawCols()}};
 $("#addC").onclick=()=>{cols.push({name:"",hex:"#111111",url:"",file:null});drawCols()};$("#add").onclick=()=>open();$("#cancel").onclick=()=>$("#md").hidden=true;
