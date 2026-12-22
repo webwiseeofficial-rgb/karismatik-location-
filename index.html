@@ -284,7 +284,7 @@ section{padding:92px 0}
 </head>
 <body>
 
-<div class="topbar" role="region" aria-label="Informations"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès 5 500 DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès 5 500 DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div></div></div>
+<div class="topbar" role="region" aria-label="Informations"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès <span class="minp">5 500</span> DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès <span class="minp">5 500</span> DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div></div></div>
 
 <header class="nav">
   <div class="wrap">
@@ -311,7 +311,7 @@ section{padding:92px 0}
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1>Karismatik<span class="h-badge"><img src="assets/logo.jpg" alt="" width="120" height="120"></span><br>location</h1>
-        <p>Berlines et SUV récents, tarifs clairs dès 5 500 DA par jour. Choisissez votre voiture et réservez directement sur WhatsApp.</p>
+        <p>Berlines et SUV récents, tarifs clairs dès <span class="minp">5 500</span> DA par jour. Choisissez votre voiture et réservez directement sur WhatsApp.</p>
         <div class="hero-cta">
           <a class="btn btn-arrow wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">Réserver sur WhatsApp<span class="ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="link-u" href="#flotte">Voir les voitures</a>
@@ -417,6 +417,7 @@ section{padding:92px 0}
 
 <a class="float-wa wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture." aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg></a>
 
+<script src="config.js"></script>
 <script>
 (function(){
   var WA = "213793998288";
@@ -443,7 +444,8 @@ section{padding:92px 0}
     a.target = "_blank"; a.rel = "noopener";
   });
 
-  var fleet = document.getElementById("fleet");
+  function buildFleet(){
+  var fleet = document.getElementById("fleet"); fleet.innerHTML = "";
   cars.forEach(function(car){
     var el = document.createElement("article");
     el.className = "car";
@@ -473,7 +475,7 @@ section{padding:92px 0}
     function msg(){
       return "Bonjour Karismatik Location, je souhaite réserver la " + car.name + " " + car.year + " (" + cur.n + "). Dates de location : ";
     }
-    function refresh(){ book.href = waUrl(msg()); img.alt = car.name+" "+car.year+" "+cur.n; }
+    function refresh(){ book.dataset.car = car.name+" "+car.year; book.dataset.color = cur.n; book.href = waUrl(msg()); img.alt = car.name+" "+car.year+" "+cur.n; }
     refresh();
 
     el.querySelectorAll(".sw").forEach(function(btn){
@@ -492,29 +494,25 @@ section{padding:92px 0}
     });
     fleet.appendChild(el);
   });
+  }
 
 
   // Hero columns
+  function buildHero(){
   var cols = document.getElementById("heroCols");
   if (cols) {
     var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    function P(img,name,full,color,price){ return {img:"assets/"+img+".jpg", name:name, price:price, msg:"Bonjour Karismatik Location, je souhaite réserver la "+full+" ("+color+"). Dates de location : "}; }
-    var c = {
-      rg:P("roewe-i5-gris","ROEWE i5","ROEWE i5 2026","Gris","dès 9 000 DA"),
-      rb:P("roewe-i5-blanc","ROEWE i5","ROEWE i5 2026","Blanc","dès 9 000 DA"),
-      lg:P("livan-gris","LIVAN","LIVAN 2026","Gris","dès 9 000 DA"),
-      ln:P("livan-noir","LIVAN","LIVAN 2026","Noir","dès 9 000 DA"),
-      tg:P("tipo-gris","FIAT TIPO","FIAT TIPO 2025","Gris","dès 9 000 DA"),
-      tn:P("tipo-noir","FIAT TIPO","FIAT TIPO 2025","Noir","dès 9 000 DA"),
-      sm:P("symbol-marron","SYMBOL","RENAULT SYMBOL 2017","Marron","dès 5 500 DA")
-    };
-    var columns = [
-      {dir:"up",   t:38, items:[c.rg,c.tn,c.sm]},
-      {dir:"down", t:44, items:[c.ln,c.rb,c.tg]},
-      {dir:"up",   t:41, items:[c.lg,c.sm,c.tn]}
-    ];
+    var items = [];
+    cars.forEach(function(car){ car.colors.forEach(function(col){
+      items.push({img:col.img, name:car.name, price:"dès "+car.tiers[2][1], car:car.name+" "+car.year, color:col.n,
+        msg:"Bonjour Karismatik Location, je souhaite réserver la "+car.name+" "+car.year+" ("+col.n+"). Dates de location : "});
+    }); });
+    if (!items.length) return;
+    while (items.length < 9) items = items.concat(items);
+    var columns = [{dir:"up",t:38,items:[]},{dir:"down",t:44,items:[]},{dir:"up",t:41,items:[]}];
+    items.forEach(function(it,i){ columns[i%3].items.push(it); });
     function card(it, hidden){
-      return '<a class="pcard" href="'+waUrl(it.msg)+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+'>' +
+      return '<a class="pcard" data-car="'+it.car+'" data-color="'+it.color+'" href="'+waUrl(it.msg)+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+'>' +
         '<div class="pimg"><img src="'+it.img+'" alt="'+(hidden?'':it.name)+'" loading="lazy"></div>' +
         '<span class="ppill"><span class="t"><b>'+it.name+'</b><em>'+it.price+'</em></span><span class="parrow">'+arrowSvg+'</span></span></a>';
     }
@@ -524,6 +522,39 @@ section{padding:92px 0}
       return '<div class="hc '+col.dir+'"><div class="hc-track" style="--t:'+col.t+'s">'+one+two+'</div></div>';
     }).join("");
   }
+  }
+
+  // Supabase : voitures + statistiques
+  var SB = window.KARISMATIK || {}, ON = !!(SB.SUPABASE_URL && SB.SUPABASE_ANON_KEY);
+  function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+  function num(t){ return parseInt(String(t).replace(/\D/g,""),10) || 0; }
+  function mapRow(r){ return {name:r.name, year:r.year||"", meta:r.meta||r.year||"",
+    tiers:[["1 à 3 jours",fmtN(r.price_1)+" DA"],["3 à 7 jours",fmtN(r.price_2)+" DA"],["+ 10 jours",fmtN(r.price_3)+" DA"]],
+    colors:(r.colors||[]).map(function(c){ return {n:c.name, c:c.hex||"#888", img:c.image_url}; })}; }
+  function sync(){
+    var m = Math.min.apply(null, cars.map(function(c){ return num(c.tiers[2][1]); }).filter(Boolean));
+    if (isFinite(m)) [].forEach.call(document.querySelectorAll(".minp"), function(e){ e.textContent = fmtN(m); });
+    [].forEach.call(document.querySelectorAll(".avatars img"), function(im,i){ var c = cars[i % cars.length]; if (c && c.colors[0]) im.src = c.colors[0].img; });
+  }
+  function start(list){ if (list && list.length) cars = list; buildFleet(); buildHero(); sync(); }
+  if (ON) {
+    fetch(SB.SUPABASE_URL+"/rest/v1/cars?select=*&active=eq.true&order=sort.asc",{headers:{apikey:SB.SUPABASE_ANON_KEY,Authorization:"Bearer "+SB.SUPABASE_ANON_KEY}})
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){ start(rows.filter(function(r){ return r.colors && r.colors.length; }).map(mapRow)); })
+      .catch(function(){ start(); });
+  } else { start(); }
+
+  function sid(){ try{ var k="kl_sid", v=localStorage.getItem(k); if(!v){ v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now(); localStorage.setItem(k,v);} return v; }catch(e){ return "anon"; } }
+  function refName(){ try{ var u=new URLSearchParams(location.search).get("utm_source"), h=document.referrer?new URL(document.referrer).hostname:"", t=(u||h||"").toLowerCase();
+    if(!t||(h===location.hostname&&!u)) return "Direct"; if(/facebook|fb\./.test(t)) return "Facebook"; if(/instagram/.test(t)) return "Instagram"; if(/tiktok/.test(t)) return "TikTok";
+    if(/google/.test(t)) return "Google"; if(/snap/.test(t)) return "Snapchat"; if(/whatsapp|wa\.me/.test(t)) return "WhatsApp"; return t.replace(/^www\./,""); }catch(e){ return "Direct"; } }
+  function track(type,extra){ if(!ON||navigator.webdriver||/bot|crawl|spider|headless/i.test(navigator.userAgent)) return; var w=window.innerWidth, body={type:type,session_id:sid(),device:w<700?"mobile":(w<1100?"tablet":"desktop")}; for(var k in (extra||{})) body[k]=extra[k];
+    try{ fetch(SB.SUPABASE_URL+"/rest/v1/events",{method:"POST",keepalive:true,headers:{apikey:SB.SUPABASE_ANON_KEY,Authorization:"Bearer "+SB.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)}).catch(function(){}); }catch(e){} }
+  function srcOf(a){ if(a.classList.contains("float-wa")) return "Bouton flottant"; if(a.closest(".nav")) return "En-tête"; if(a.closest(".hero-cols")) return "Voitures du hero"; if(a.closest(".hero")) return "Hero";
+    if(a.closest(".car")) return "Fiche voiture"; if(a.closest("#conditions")) return "Conditions"; if(a.closest(".deliver")) return "Livraison"; if(a.closest("#contact")) return "Contact"; if(a.closest(".site-footer")) return "Pied de page"; return "Autre"; }
+  track("visit",{referrer:refName()});
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a"); if(!a) return; var h=a.getAttribute("href")||"", ex={source:srcOf(a)};
+    if(/wa\.me/.test(h)){ ex.car_name=a.dataset.car||null; ex.color=a.dataset.color||null; track("whatsapp",ex); } else if(h.indexOf("tel:")===0){ track("call",ex); } });
 
   // Scroll spy for nav pills
   var pills = Array.prototype.slice.call(document.querySelectorAll(".pills a"));
