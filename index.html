@@ -1,571 +1,136 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Karismatik Location – Location de voitures, réservation sur WhatsApp</title>
-<meta name="description" content="Karismatik Location : Roewe i5, Livan, Fiat Tipo et Renault Symbol à louer. 300 km par jour inclus, livraison aux aéroports d'Oran et de Tlemcen. Réservation directe sur WhatsApp.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Karismatik Location – Location de voitures">
-<meta property="og:description" content="Réservez votre voiture en un message WhatsApp. Livraison aux aéroports d'Oran et de Tlemcen.">
-<meta property="og:image" content="assets/logo.jpg">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.jpg">
-<link rel="apple-touch-icon" href="assets/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Karismatik, tableau de bord</title><link rel="icon" href="../assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fff;
-  --panel:#f5f5f6;
-  --line:#e4e4e7;
-  --text:#111113;
-  --muted:#6a6b72;
-  --gold:#8a6a1f;
-  --gold-soft:#8a6a1f;
-  --streak:#f1e13b;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --wrap:1200px;
-}
+:root{--bg:#f4f4f6;--line:#e8e8ec;--text:#111113;--mut:#6a6b72}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,0)}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-:focus-visible{outline:2px solid #111113;outline-offset:3px}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer;background:#111113;color:#fff;transition:.2s}.btn:hover{background:#2c2c30}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid #d9d9de}.btn.ghost:hover{border-color:#111}.btn.sm{padding:7px 14px;font-size:.85rem}.btn.danger{background:#fff;color:#b42318;border:1px solid #f0c9c5}.btn:disabled{opacity:.5}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#0a0a0b}
+.lg{width:min(400px,100%);background:#fff;border-radius:26px;padding:34px 30px;text-align:center}.lg img{width:72px;height:72px;border-radius:18px;margin-bottom:18px}
+.lg h1{font-size:1.5rem;letter-spacing:-.04em;margin-bottom:4px}.lg p{color:var(--mut);margin-bottom:22px}.lg .btn{width:100%;padding:14px}
+.fld{display:grid;gap:6px;text-align:left;margin-bottom:14px}.fld label{font-size:.82rem;color:var(--mut);font-weight:500}
+.in{width:100%;border:1px solid #d9d9de;border-radius:12px;padding:12px 14px;background:#fff;outline:0}.in:focus{border-color:#111}
+.err{color:#b42318;font-size:.88rem;margin:6px 0 10px}
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#0a0a0b;color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.br{display:flex;align-items:center;gap:11px;padding:4px 8px 22px}.br img{width:40px;height:40px;border-radius:50%;border:1.5px solid #fff;object-fit:cover}.br b{letter-spacing:-.03em;display:block;line-height:1.1}.br small{color:#8b8c93;font-size:.75rem}
+a.nv{text-decoration:none}.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#a9aab1;background:none;border:0;cursor:pointer;text-align:left;font-weight:500;width:100%}.nv:hover{background:#18181b;color:#fff}.nv.on{background:#fff;color:#111}.nv svg{width:19px;height:19px;flex:none}
+.sp{flex:1}.me{font-size:.78rem;color:#8b8c93;padding:8px 10px;word-break:break-all}
+main{padding:34px clamp(18px,3.4vw,44px) 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;line-height:1.05}.top p{color:var(--mut);margin-top:4px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--mut)}.seg button.on{background:#111;color:#fff}
+.grid{display:grid;gap:16px}.k{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1fr 1fr}.mt{margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px -32px rgba(0,0,0,.25)}.card h3{font-size:1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.kpi small{color:var(--mut);font-size:.88rem}.kpi b{display:block;font-size:2.2rem;letter-spacing:-.05em;font-weight:800;margin-top:8px;line-height:1}.kpi i{font-style:normal;font-size:.8rem;color:var(--mut)}
+.kpi.dark{background:#0a0a0b;color:#fff;border-color:#0a0a0b}.kpi.dark small,.kpi.dark i{color:#a9aab1}
+.bar{display:grid;grid-template-columns:minmax(80px,34%) 1fr auto;align-items:center;gap:12px;padding:7px 0;font-size:.92rem}.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:9px;border-radius:9px;background:#f0f0f2;overflow:hidden}.bar u{display:block;height:100%;border-radius:9px;background:#111}.bar b{font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:18px;font-size:.85rem;color:var(--mut);margin-bottom:8px}.leg s{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.empty{color:var(--mut);padding:16px 0;text-align:center}svg.ch{width:100%;height:auto;display:block}
+.cars{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.cc{padding:0;overflow:hidden}.cc.off{opacity:.55}
+.im{aspect-ratio:16/10;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line)}.im img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.bd{padding:18px 20px 20px;display:grid;gap:12px}.bd h4{font-size:1.25rem;letter-spacing:-.04em;font-weight:800}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{border:1px solid #e4e4e7;border-radius:999px;padding:3px 11px;font-size:.8rem;color:var(--mut)}.pr{background:#f6f6f7;border-radius:12px;padding:10px 12px;font-weight:700;letter-spacing:-.02em;font-size:.95rem}
+.dots{display:flex;gap:7px}.dots i{width:18px;height:18px;border-radius:50%;border:1px solid #d0d0d5}
+.tg{position:relative;width:44px;height:26px;flex:none}.tg input{opacity:0;position:absolute;inset:0;cursor:pointer;z-index:1}.tg s{position:absolute;inset:0;background:#d4d4d9;border-radius:99px;transition:.2s}.tg s:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tg input:checked+s{background:#111}.tg input:checked+s:after{left:21px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}.mb{background:#fff;border-radius:26px;width:min(640px,100%);max-height:94vh;overflow:auto;padding:28px}
+.mb h3{font-size:1.4rem;letter-spacing:-.04em;margin-bottom:18px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cr{display:grid;grid-template-columns:1fr 54px 1.4fr auto;gap:8px;align-items:center;background:#f6f6f7;border-radius:14px;padding:10px;margin-bottom:8px}.cr input[type=color]{width:54px;height:42px;padding:3px;border:1px solid #d9d9de;border-radius:10px;background:#fff}
+.up{display:flex;align-items:center;gap:8px;min-width:0}.up img{width:54px;height:40px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #e4e4e7}.up input{font-size:.78rem;max-width:150px}
+.hint{font-size:.8rem;color:var(--mut);margin:6px 0 12px}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;font-weight:500}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 14px;overflow-x:auto}.br{padding:0 8px 0 0}.br small,.sp,.me{display:none}.nv{width:auto;padding:9px 14px;white-space:nowrap}.c2,.f2,.f3{grid-template-columns:1fr}.k{grid-template-columns:1fr 1fr}.cr{grid-template-columns:1fr 54px}.up{grid-column:1/-1}}
+</style></head><body>
+<div id="login"><form class="lg" id="lgForm"><img src="../assets/logo.jpg" alt=""><h1>Karismatik Location</h1><p>Connectez-vous pour gérer votre site</p>
+<div class="fld"><label>E-mail</label><input class="in" type="email" id="em" autocomplete="username" required></div>
+<div class="fld"><label>Mot de passe</label><input class="in" type="password" id="pw" autocomplete="current-password" required></div>
+<div class="err" id="lgErr"></div><button class="btn">Se connecter</button></form></div>
 
-.chrome{color:var(--text)}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:.01em}
-h2{font-family:var(--body);font-weight:800;letter-spacing:-.045em;line-height:1.02;font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:14px}
+<div id="app" hidden>
+<aside><div class="br"><img src="../assets/logo.jpg" alt=""><div><b>karismatik</b><small>Tableau de bord</small></div></div>
+<button class="nv on" data-t="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiques</button>
+<button class="nv" data-t="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16M3 16h18v3H3zM7 19v1.5M17 19v1.5"/></svg>Voitures</button>
+<a class="nv" href="../" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>Voir le site</a>
+<div class="sp"></div><div class="me" id="me"></div>
+<button class="nv" id="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Déconnexion</button></aside>
+<main>
+<section id="t-stats"><div class="top"><div><h2>Statistiques</h2><p>Ce qui se passe sur votre site</p></div><div class="seg" id="seg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">90 jours</button></div></div>
+<div class="grid k" id="kpis"></div>
+<div class="card mt"><h3>Activité par jour</h3><div class="leg"><span><s style="background:#111"></s>Visiteurs</span><span><s style="background:#16a34a"></s>Clics WhatsApp</span></div><div id="chart"></div></div>
+<div class="grid c2 mt"><div class="card"><h3>Voitures les plus demandées</h3><div id="bCar"></div></div><div class="card"><h3>D'où viennent les clics WhatsApp</h3><div id="bSrc"></div></div></div>
+<div class="grid c2 mt"><div class="card"><h3>Appareils</h3><div id="bDev"></div></div><div class="card"><h3>Provenance des visiteurs</h3><div id="bRef"></div></div></div></section>
+<section id="t-cars" hidden><div class="top"><div><h2>Voitures</h2><p>Ajoutez, modifiez ou masquez une voiture. Le site se met à jour tout de suite.</p></div><button class="btn" id="add">+ Ajouter une voiture</button></div><div class="grid cars" id="cars"></div></section>
+</main></div>
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s;font-family:var(--body)}
-.btn:active{transform:scale(.98)}
-.btn-gold{background:#111113;color:#fff}
-.btn-gold:hover{background:#2c2c30}
-.btn-line{border-color:#cfcfd4;color:var(--text)}
-.btn-line:hover{border-color:#111113}
-.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+<div id="md" hidden><div class="mb"><h3 id="mt">Ajouter une voiture</h3>
+<div class="f2"><div class="fld"><label>Nom</label><input class="in" id="fN" placeholder="ex : FIAT TIPO"></div><div class="fld"><label>Année</label><input class="in" id="fY" placeholder="2026"></div></div>
+<div class="fld"><label>Détails (facultatif)</label><input class="in" id="fM" placeholder="ex : 2017, 1.6 essence"></div>
+<div class="f3"><div class="fld"><label>1 à 3 jours (DA)</label><input class="in" id="p1" type="number" min="0"></div><div class="fld"><label>3 à 7 jours (DA)</label><input class="in" id="p2" type="number" min="0"></div><div class="fld"><label>+ 10 jours (DA)</label><input class="in" id="p3" type="number" min="0"></div></div>
+<label style="font-size:.82rem;color:var(--mut);font-weight:500">Couleurs et photos</label><div class="hint">Photo de la voiture en 3/4 face, sur fond blanc. Elle est réduite automatiquement.</div>
+<div id="cols"></div><button class="btn ghost sm" id="addC" type="button">+ Ajouter une couleur</button>
+<div class="row" style="margin-top:20px"><label class="row" style="gap:12px"><span class="tg"><input type="checkbox" id="fA" checked><s></s></span>Visible sur le site</label></div>
+<div class="err" id="mErr"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="cancel" type="button">Annuler</button><button class="btn" id="save" type="button">Enregistrer</button></div></div></div>
 
-
-/* Nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.nav .btn{padding:10px 20px;font-size:.92rem}
-
-
-/* Top bar */
-.topbar{background:#000;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.8rem;line-height:1.2;padding:9px 0;padding-top:calc(9px + env(safe-area-inset-top,0px))}
-.tb-track{display:flex;width:max-content;animation:tbm 42s linear infinite}
-@media (hover:hover){.topbar:hover .tb-track{animation-play-state:paused}}
-@keyframes tbm{to{transform:translateX(-50%)}}
-.tb-group{display:flex;align-items:center;justify-content:space-around;gap:28px;padding-right:28px;flex:none;min-width:100vw}
-.tb-group i{width:4px;height:4px;border-radius:50%;background:#6f6f75;flex:none}
-
-/* Header */
-.nav .wrap{height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
-.b-logo{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1.5px solid #111113;flex:none;background:#111}
-.b-logo img{width:100%;height:100%;object-fit:cover}
-.b-text{display:flex;flex-direction:column;line-height:1.15}
-.b-text strong{font-size:1.05rem;font-weight:700;letter-spacing:-.03em}
-.b-text small{font-size:.74rem;color:var(--muted)}
-.pills{display:flex;gap:4px}
-.pills a{padding:8px 16px;border-radius:999px;text-decoration:none;color:#3a3a40;font-weight:500;font-size:.88rem;transition:background .2s,color .2s}
-.pills a:hover{background:#f1f1f3}
-.pills a.on{background:#efeff1;color:#111113}
-.nav-actions{display:flex;align-items:center;gap:8px;flex:none}
-.btn-ic{width:40px;height:40px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center;transition:background .2s}
-.btn-ic:hover{background:#2c2c30}
-.btn-ic svg{width:17px;height:17px;fill:currentColor}
-.nav .btn{padding:10px 20px;font-size:.88rem}
-
-/* Hero */
-.hero{background:var(--panel);padding:56px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.hero h1{font-family:var(--body);font-weight:800;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.98;letter-spacing:-.055em}
-.h-badge{display:inline-block;vertical-align:middle;width:.95em;height:.95em;border-radius:50%;margin-left:.16em;overflow:hidden;background:#111;box-shadow:0 12px 30px -8px rgba(0,0,0,.35);transform:translateY(-.06em)}
-.h-badge img{width:100%;height:100%;object-fit:cover}
-.hero p{max-width:30em;margin:26px 0 34px;color:var(--muted);font-size:1.18rem;line-height:1.65}
-.hero-cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-.btn-arrow{min-height:62px;background:#111113;color:#fff;padding:9px 9px 9px 30px;font-size:1.1rem;gap:22px;box-shadow:0 20px 30px -16px rgba(0,0,0,.5)}
-.btn-arrow:hover{background:#2c2c30}
-.btn-arrow .ar{width:44px;height:44px;border-radius:50%;background:#fff;color:#111113;display:grid;place-items:center;flex:none}
-.link-u{font-weight:500;font-size:1.1rem;text-decoration:none;border-bottom:2px solid #cfcfd4;padding-bottom:3px;transition:border-color .2s}
-.link-u:hover{border-color:#111113}
-.hero-proof{display:flex;align-items:center;gap:16px;margin-top:46px}
-.avatars{display:flex;flex:none}
-.avatars img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--panel)}
-.avatars img + img{margin-left:-16px}
-.hero-proof b{display:block;font-size:1.15rem;font-weight:700;line-height:1.3}
-.hero-proof small{color:var(--muted);font-size:.95rem}
-
-.hero-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
-.hc{overflow:hidden}
-.hc-track{display:grid;gap:16px;animation:hc-up var(--t,36s) linear infinite;will-change:transform}
-.hc.down .hc-track{animation-name:hc-down}
-@media (hover:hover){.hero-cols:hover .hc-track{animation-play-state:paused}}
-@keyframes hc-up{to{transform:translateY(calc(-50% - 8px))}}
-@keyframes hc-down{from{transform:translateY(calc(-50% - 8px))}to{transform:translateY(0)}}
-.pcard{position:relative;display:block;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 14px 34px -18px rgba(0,0,0,.3)}
-.pimg{aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;padding:10px 6px 60px;background:linear-gradient(180deg,#fff 0%,#eeeef1 100%)}
-.pimg img{width:100%;height:auto;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
-.ppill{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:7px 7px 7px 16px;box-shadow:0 6px 18px -8px rgba(0,0,0,.3)}
-.ppill span.t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
-.ppill b{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ppill em{font-style:normal;font-size:.78rem;color:var(--muted);white-space:nowrap}
-.parrow{width:34px;height:34px;border-radius:50%;background:#111113;color:#fff;display:grid;place-items:center;flex:none}
-.parrow svg{width:16px;height:16px}
-
-/* Sections */
-section{padding:92px 0}
-.lead{color:var(--muted);max-width:52ch}
-.sec-head{margin-bottom:48px}
-
-/* Fleet */
-.fleet{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.car{background:#fff;border:1px solid #ebebee;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -38px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s}
-@media (hover:hover){.car:hover{transform:translateY(-4px);box-shadow:0 38px 70px -36px rgba(0,0,0,.34)}}
-.car-stage{position:relative;aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
-.car-stage img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
-.car-stage img.swap{opacity:0}
-.car-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
-.car-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.car h3{font-family:var(--body);font-weight:800;letter-spacing:-.045em;font-size:1.8rem;line-height:1}
-.car-meta{color:var(--muted);font-size:.85rem;border:1px solid #e4e4e7;border-radius:999px;padding:4px 12px}
-.swatches{display:flex;align-items:center;gap:12px}
-.swatches span.lbl{color:var(--muted);font-size:.92rem;min-width:84px}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid #d0d0d5;cursor:pointer;padding:0;background:var(--c);transition:border-color .2s,transform .15s}
-.sw:hover{transform:scale(1.08)}
-.sw[aria-pressed="true"]{border-color:#111113;box-shadow:0 0 0 3px #fff,0 0 0 4px #111113}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f6f7;border-radius:16px}
-.tier{padding:15px 8px;text-align:center}
-.tier + .tier{border-left:1px solid #e4e4e8}
-.tier b{display:block;white-space:nowrap;font-weight:700;font-size:1.25rem;letter-spacing:-.035em;color:#111113;line-height:1.15}
-.tier small{color:var(--muted);font-size:.82rem}
-.car .btn{width:100%;margin-top:auto}
-.car .btn-arrow{justify-content:center;position:relative;padding:9px 68px;font-size:1rem;box-shadow:0 16px 26px -16px rgba(0,0,0,.5)}
-.car .btn-arrow .ar{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-.note{margin-top:22px;color:var(--muted);font-size:.92rem}
-
-/* Mileage */
-.km{border-block:1px solid var(--line);background:var(--panel)}
-.km-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.km-big{font-family:var(--body);font-weight:800;letter-spacing:-.045em;font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.02}
-.km-big em{font-style:normal;color:var(--gold-soft)}
-.km-side p{color:var(--muted)}
-.km-side p + p{margin-top:12px}
-.km-side strong{color:var(--text);font-weight:600}
-
-
-/* Conditions */
-.cond-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cond-card{display:flex;flex-direction:column;justify-content:flex-start;gap:60px;background:var(--panel);border-radius:22px;padding:26px 24px 28px;min-height:230px}
-.c-ic{width:50px;height:50px;border-radius:50%;background:#fff;color:#111113;display:grid;place-items:center;box-shadow:0 8px 20px -12px rgba(0,0,0,.35);flex:none}
-.c-ic svg{width:24px;height:24px}
-.c-l{display:block;color:var(--muted);font-size:.95rem;margin-bottom:6px}
-.c-v{display:block;font-weight:700;font-size:1.45rem;line-height:1.15;letter-spacing:-.03em}
-.cond-card.main{background:#111113;color:#fff}
-.cond-card.main .c-l{color:#a9aab1}
-.cond-card.main .c-v{font-size:2.1rem;color:#fff}
-.cond-card.main .c-ic{background:#fff;color:#111113}
-.cond-note{margin-top:30px;color:var(--muted)}
-.cond-note .link-u{color:var(--text);margin-left:4px}
-
-/* Delivery */
-.deliver{background:var(--panel);border-block:1px solid var(--line)}
-.deliver .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.deliver h2{margin-bottom:8px}
-
-/* Contact */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.contact-list{list-style:none;border-top:1px solid var(--line)}
-.contact-list li{border-bottom:1px solid var(--line)}
-.contact-list a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;text-decoration:none;transition:color .2s}
-.contact-list a:hover{color:var(--gold-soft)}
-.contact-list span:last-child{color:var(--muted)}
-.contact-list a:hover span:last-child{color:inherit}
-.contact-cta{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.contact-cta .big{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1}
-
-@media (max-width:480px){ .btn-ic{display:none} }
-
-/* Footer */
-
-/* Map + footer */
-.map-block{border-top:1px solid var(--line)}
-.map-bar{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px 20px;background:#fff}
-.map-title{display:inline-flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:500;letter-spacing:-.01em}
-.map-title svg{color:var(--gold)}
-.pill-line{border:1px solid #cfcfd4;border-radius:999px;padding:9px 20px;text-decoration:none;font-size:.95rem;font-weight:500;transition:border-color .2s,background .2s}
-.pill-line:hover{border-color:#111113;background:#f5f5f6}
-.map-block{padding:0;margin:0}
-.site-footer{margin-top:0}
-.map-frame{display:block;vertical-align:top;width:100%;height:300px;border:0;border-top:1px solid var(--line);filter:grayscale(.25) contrast(1.02)}
-.site-footer{background:#050505;color:#fff;text-align:center;padding:18px 0 calc(10px + env(safe-area-inset-bottom,0px))}
-.site-footer .wrap{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
-.f-mid{flex:1;display:flex;flex-direction:column;align-items:center}
-.f-logo img{width:44px;height:44px;border-radius:11px;object-fit:cover;border:1px solid #2a2a2e}
-.f-lead{color:#c9c9ce;font-size:.95rem;margin:0 0 2px}
-.f-num{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:1.1rem;font-weight:500;letter-spacing:.08em;margin:0}
-.f-num svg{color:#fff}
-.btn-light{background:#fff;color:#111113;padding:10px 24px;font-size:.92rem}
-.btn-light:hover{background:#e9e9ec}
-.f-bottom{width:100%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px;padding-top:10px;border-top:1px solid #1f1f23;color:#85868d;font-size:.9rem}
-
-/* Mobile floating WhatsApp */
-.float-wa{display:none}
-
-@media (max-width:860px){
-  .map-frame{height:230px}
-  .site-footer{padding:16px 0 calc(74px + env(safe-area-inset-bottom,0px))}
-  .site-footer .wrap{flex-direction:column;gap:8px}
-  .f-logo img{width:38px;height:38px;border-radius:10px}
-  .f-mid{flex:none}
-  .f-lead{font-size:.9rem}
-  .map-bar{flex-wrap:nowrap;justify-content:space-between;gap:10px;padding:10px 14px}
-  .map-title{font-size:.95rem;gap:7px}
-  .pill-line{padding:7px 14px;font-size:.85rem;white-space:nowrap}
-  .f-num{font-size:1.02rem}
-  .btn-light{width:100%;padding:11px 20px}
-  .f-bottom{justify-content:center;margin-top:2px;padding-top:8px}
-  .f-bottom span:last-child{display:none}
-  .cond-grid{grid-template-columns:1fr;gap:12px}
-  .cond-card{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:18px 18px}
-  .c-v{font-size:1.2rem}
-  .cond-card.main .c-v{font-size:1.6rem}
-  .cond-note{text-align:center}
-  .nav .wrap{height:58px}
-  .pills{display:none}
-  .nav-actions{margin-left:auto}
-  .b-text small{display:none}
-  .b-text strong{font-size:.98rem}
-  .tb-track{animation-duration:30s}
-  .hero{padding:36px 0 40px}
-  .hero-grid{grid-template-columns:1fr;gap:34px}
-  .hero-text{text-align:center}
-  .hero p{margin:20px auto 28px}
-  .hero-cta{flex-direction:column;gap:20px;justify-content:center}
-  .btn-arrow{width:100%;justify-content:center;position:relative;padding:9px 68px;text-align:center}
-  .btn-arrow .ar{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
-  .car .btn-arrow{min-height:56px;padding:8px 58px;font-size:.9rem;white-space:nowrap}
-  .car .btn-arrow .ar{width:40px;height:40px;right:8px}
-  .tier b{font-size:1.05rem}
-  .hero-proof{flex-direction:column;gap:12px;justify-content:center;text-align:center;margin-top:34px}
-  .hero-cols{height:440px;gap:10px}
-  .hc-track{gap:10px}
-  .pcard{border-radius:16px}
-  .pimg{padding:8px 4px 46px}
-  .ppill{left:5px;right:5px;bottom:5px;padding:5px 5px 5px 10px}
-  .ppill em{display:none}
-  .ppill b{font-size:.74rem}
-  .parrow{width:26px;height:26px}
-  .parrow svg{width:13px;height:13px}
-  .contact-cta .btn,.deliver .btn,.car .btn{text-align:center;justify-content:center}
-  .deliver .wrap{flex-direction:column;text-align:center}
-  .deliver .lead{margin-inline:auto}
-  .deliver .btn{width:100%}
-  .contact-cta{align-items:stretch;text-align:center}
-  .contact-cta .lead{margin-inline:auto}
-  .fleet{grid-template-columns:1fr}
-  .km-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
-  section{padding:68px 0}
-  .float-wa{display:grid;place-items:center;position:fixed;z-index:30;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:linear-gradient(150deg,#2bbf6a 0%,#0e7d40 100%);color:#fff;border:2px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(0,0,0,.1),0 16px 30px -10px rgba(10,100,50,.75)}
-  .float-wa svg{width:27px;height:27px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
-</style>
-</head>
-<body>
-
-<div class="topbar" role="region" aria-label="Informations"><div class="tb-track"><div class="tb-group"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès <span class="minp">5 500</span> DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div><div class="tb-group" aria-hidden="true"><span>Réservation via WhatsApp</span><i></i><span>Livraison aéroports d'Oran et de Tlemcen</span><i></i><span>300 km par jour inclus</span><i></i><span>Tarifs dès <span class="minp">5 500</span> DA par jour</span><i></i><span>Caution de garantie 70 000 DA</span><i></i><span>Permis de plus de 2 ans, âge minimum 25 ans</span><i></i><span>Appelez le 0555 67 59 84</span><i></i></div></div></div>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="b-logo"><img src="assets/logo.jpg" alt="" width="46" height="46"></span>
-      <span class="b-text"><strong>karismatik location</strong><small>Location de voitures</small></span>
-    </a>
-    <nav class="pills" aria-label="Navigation">
-      <a href="#top" data-s="top" class="on">Accueil</a>
-      <a href="#flotte" data-s="flotte">Nos voitures</a>
-      <a href="#kilometrage" data-s="kilometrage">Kilométrage</a>
-      <a href="#conditions" data-s="conditions">Conditions</a>
-      <a href="#contact" data-s="contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn-ic" href="tel:+213555675984" aria-label="Appeler Karismatik Location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></a>
-      <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">WhatsApp</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero" id="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>Karismatik<span class="h-badge"><img src="assets/logo.jpg" alt="" width="120" height="120"></span><br>location</h1>
-        <p>Berlines et SUV récents, tarifs clairs dès <span class="minp">5 500</span> DA par jour. Choisissez votre voiture et réservez directement sur WhatsApp.</p>
-        <div class="hero-cta">
-          <a class="btn btn-arrow wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">Réserver sur WhatsApp<span class="ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <a class="link-u" href="#flotte">Voir les voitures</a>
-        </div>
-        <div class="hero-proof">
-          <div class="avatars" aria-hidden="true"><img src="assets/roewe-i5-gris.jpg" alt=""><img src="assets/livan-noir.jpg" alt=""><img src="assets/tipo-gris.jpg" alt=""></div>
-          <div><b>4 modèles disponibles</b><small>300 km par jour inclus, livraison aux aéroports</small></div>
-        </div>
-      </div>
-      <div class="hero-cols" id="heroCols"></div>
-    </div>
-  </div>
-
-  <section id="flotte">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="chrome">Nos voitures</h2>
-        <p class="lead">Choisissez la couleur, puis envoyez votre demande : le modèle et la couleur sont déjà inscrits dans le message.</p>
-      </div>
-      <div class="fleet" id="fleet"></div>
-      <p class="note">Tarifs par jour de location, en dinars algériens (DA).</p>
-    </div>
-  </section>
-
-  <section class="km" id="kilometrage">
-    <div class="wrap km-grid">
-      <p class="km-big chrome">300 km par jour inclus dans le prix.</p>
-      <div class="km-side">
-        <p>Au-delà de la limite, chaque kilomètre supplémentaire coûte <strong>30 DA</strong>.</p>
-        <p>Exemple : 3 jours de location = 900 km autorisés. Les kilomètres en plus sont calculés au retour du véhicule.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="conditions">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="chrome">Conditions de location</h2>
-        <p class="lead">Tout ce qu'il faut présenter à la remise des clés.</p>
-      </div>
-      <div class="cond-grid">
-        <div class="cond-card main"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="c-l">Caution de garantie</span><b class="c-v">70 000 DA</b></div></div>
-        <div class="cond-card"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.3 1.7-2 3-2s2.4.7 3 2M14.5 10h4M14.5 14h4"/></svg></span><div><span class="c-l">Pièce d'identité</span><b class="c-v">Passeport ou carte CIN</b></div></div>
-        <div class="cond-card"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 12h7M14 12h7M12 14v7"/></svg></span><div><span class="c-l">Permis de conduire</span><b class="c-v">Plus de 2 ans</b></div></div>
-        <div class="cond-card"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><span class="c-l">Âge minimum</span><b class="c-v">Plus de 25 ans</b></div></div>
-      </div>
-      <p class="cond-note">Une question sur les conditions ? <a class="link-u wa-link" href="#" data-msg="Bonjour Karismatik Location, j'ai une question sur les conditions de location.">Écrivez-nous sur WhatsApp</a></p>
-    </div>
-  </section>
-
-  <section class="deliver">
-    <div class="wrap">
-      <div>
-        <h2 class="chrome">Livraison à l'aéroport</h2>
-        <p class="lead">Votre voiture vous attend à votre arrivée, aéroport d'Oran ou aéroport de Tlemcen.</p>
-      </div>
-      <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite une livraison à l'aéroport. Aéroport : Oran / Tlemcen (à préciser). Date et heure d'arrivée : ">Demander une livraison</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div class="contact-cta">
-        <h2 class="chrome">Réservez maintenant</h2>
-        <p class="contact-big big">Un message WhatsApp suffit.</p>
-        <p class="lead">Indiquez la voiture et vos dates, nous confirmons la disponibilité.</p>
-        <a class="btn btn-gold wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture. Modèle : ... Dates : ...">Écrire sur WhatsApp</a>
-      </div>
-      <ul class="contact-list">
-        <li><a href="tel:+213555675984"><span>Téléphone</span><span>0555 67 59 84</span></a></li>
-        <li><a class="wa-link" href="#" data-msg="Bonjour Karismatik Location,"><span>WhatsApp</span><span>+213 793 998 288</span></a></li>
-        <li><a href="https://maps.app.goo.gl/yHBrSsdSdYrCejSG7" target="_blank" rel="noopener"><span>Google Maps</span><span>Nous trouver</span></a></li>
-        <li><a href="https://www.facebook.com/share/1AW7rV5Pna/?mibextid=wwXIfr" target="_blank" rel="noopener"><span>Facebook</span><span>Karismatik Location</span></a></li>
-        <li><a href="https://www.instagram.com/karismatik__location?fqnt=MWR1cWxuc2ltbmN2dg==" target="_blank" rel="noopener"><span>Instagram</span><span>@karismatik__location</span></a></li>
-        <li><a href="https://www.tiktok.com/@karismatik_location?_r=1&_t=ZS-9CLLuQy1aEL" target="_blank" rel="noopener"><span>TikTok</span><span>@karismatik_location</span></a></li>
-        <li><a href="https://snapchat.com/t/V3Hlxqh9" target="_blank" rel="noopener"><span>Snapchat</span><span>Karismatik Location</span></a></li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<section class="map-block" id="adresse" aria-label="Notre adresse">
-  <div class="map-bar">
-    <span class="map-title"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.800 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Notre adresse · Maghnia</span>
-    <a class="pill-line" href="https://maps.app.goo.gl/yHBrSsdSdYrCejSG7" target="_blank" rel="noopener">Ouvrir dans Maps</a>
-  </div>
-  <iframe class="map-frame" title="Carte Karismatik Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-    src="https://www.google.com/maps?q=34.8507567,-1.7295483&amp;hl=fr&amp;z=17&amp;output=embed"></iframe>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <a class="f-logo" href="#top" aria-label="Karismatik Location"><img src="assets/logo.jpg" alt="Karismatik Location" width="72" height="72"></a>
-    <div class="f-mid"><p class="f-lead">Pour réserver, contactez-nous sur WhatsApp</p>
-    <a class="f-num wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture."><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg><span>+213 793 998 288</span></a></div>
-    <a class="btn btn-light wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture.">Réserver sur WhatsApp</a>
-    <div class="f-bottom">
-      <span>© 2026 Karismatik Location</span>
-      <span>Livraison aéroports d'Oran et de Tlemcen</span>
-    </div>
-  </div>
-</footer>
-
-<a class="float-wa wa-link" href="#" data-msg="Bonjour Karismatik Location, je souhaite louer une voiture." aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.3-2 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-5.3-3.1c-1.9-1.8-3-3.9-3.1-4.1-.1-.2-.8-1.1-.8-2.2s.6-1.6.8-1.8c.2-.2.45-.3.6-.3h.45c.15 0 .35 0 .5.4l.75 1.8c.05.15.1.3 0 .5l-.3.45c-.15.15-.3.3-.15.6.15.25.65 1.1 1.4 1.75.95.85 1.75 1.1 2 1.25.25.1.4.1.55-.05l.8-.95c.2-.25.35-.2.6-.1l1.7.8c.25.1.4.2.45.3.05.1.05.65-.2 1.35Z"/></svg></a>
-
-<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
 <script>
-(function(){
-  var WA = "213793998288";
-  var tiersA = [["1 à 3 jours","11 000 DA"],["3 à 7 jours","10 000 DA"],["+ 10 jours","9 000 DA"]];
-  var tiersB = [["1 à 3 jours","7 500 DA"],["3 à 7 jours","6 500 DA"],["+ 10 jours","5 500 DA"]];
-  var cars = [
-    {name:"ROEWE i5", year:"2026", meta:"2026", tiers:tiersA, colors:[
-      {n:"Gris", c:"#8b8f96", img:"assets/roewe-i5-gris.jpg"},
-      {n:"Blanc", c:"#f2f2f2", img:"assets/roewe-i5-blanc.jpg"}]},
-    {name:"LIVAN", year:"2026", meta:"2026", tiers:tiersA, colors:[
-      {n:"Gris", c:"#8b8f96", img:"assets/livan-gris.jpg"},
-      {n:"Noir", c:"#101010", img:"assets/livan-noir.jpg"}]},
-    {name:"FIAT TIPO", year:"2025", meta:"2025", tiers:tiersA, colors:[
-      {n:"Gris", c:"#8b8f96", img:"assets/tipo-gris.jpg"},
-      {n:"Noir", c:"#101010", img:"assets/tipo-noir.jpg"}]},
-    {name:"RENAULT SYMBOL", year:"2017", meta:"2017, 1.6 essence", tiers:tiersB, colors:[
-      {n:"Marron", c:"#6b4f3a", img:"assets/symbol-marron.jpg"}]}
-  ];
+const C=window.KARISMATIK||{},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>String(n??0).replace(/\B(?=(\d{3})+(?!\d))/g," "),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=u=>!u?"":/^(https?:|data:|blob:)/.test(u)?u:"../"+u;
+let sb,days=30,cars=[],edit=null,cols=[],cur="stats";
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){$("#lgErr").textContent="Configuration manquante : renseignez config.js (voir SETUP.md).";$("#lgForm button").disabled=true}
+else{sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>show(data.session));sb.auth.onAuthStateChange((_,s)=>show(s))}
+$("#lgForm").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)$("#lgErr").textContent="E-mail ou mot de passe incorrect."};
+$("#out").onclick=()=>sb.auth.signOut();
+let shown=null;function show(s){const k=s?s.user.id||s.user.email:null;if(k===shown)return;shown=k;$("#login").hidden=!!s;$("#app").hidden=!s;if(s){$("#me").textContent=s.user.email;tab(cur)}}
+function tab(t){cur=t;$$(".nv[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("#t-stats").hidden=t!=="stats";$("#t-cars").hidden=t!=="cars";t==="stats"?loadStats():loadCars()}
+$$(".nv[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$("#seg button").forEach(b=>b.onclick=()=>{days=+b.dataset.d;$$("#seg button").forEach(x=>x.classList.toggle("on",x===b));loadStats()});
 
-  function waUrl(msg){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
+async function loadStats(){const {data,error}=await sb.rpc("dashboard_stats",{p_days:days});if(error)return toast("Erreur : "+error.message);stats(data)}
+function stats(d){const v=d.visitors||0,w=d.whatsapp||0,top=(d.by_car||[])[0];
+$("#kpis").innerHTML=[["Visiteurs uniques",fmt(v),days+" derniers jours"],["Pages vues",fmt(d.pageviews),"visites du site"],["Clics WhatsApp",fmt(w),"demandes de réservation",1],["Taux de clic",v?(Math.round(w/v*1000)/10)+" %":"-","clics / visiteurs"],["Appels",fmt(d.calls),"clics sur le téléphone"],["Plus demandée",esc(top?top.label:"-"),top?top.n+" clics":"pas encore de données"]]
+.map(k=>`<div class="card kpi ${k[3]?"dark":""}"><small>${k[0]}</small><b style="${k[0]==="Plus demandée"?"font-size:1.35rem;line-height:1.15":""}">${k[1]}</b><i>${k[2]}</i></div>`).join("");
+chart(d.by_day||[]);
+bars("#bCar",d.by_car);bars("#bSrc",d.by_source);bars("#bDev",(d.by_device||[]).map(r=>({...r,label:{mobile:"Mobile",tablet:"Tablette",desktop:"Ordinateur"}[r.label]||r.label})));bars("#bRef",d.by_referrer)}
+function bars(el,rows){rows=rows||[];const m=Math.max(1,...rows.map(r=>r.n));$(el).innerHTML=rows.length?rows.map(r=>`<div class="bar"><span title="${esc(r.label)}">${esc(r.label)}</span><div class="t"><u style="width:${Math.max(3,r.n/m*100)}%"></u></div><b>${fmt(r.n)}</b></div>`).join(""):'<div class="empty">Pas encore de données</div>'}
+function chart(rows){const map={};rows.forEach(r=>map[r.day]=r);const L=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("sv-SE");L.push({k,v:(map[k]||{}).visitors||0,w:(map[k]||{}).whatsapp||0})}
+const W=800,H=250,l=34,b=28,t=10,max=Math.max(2,...L.map(x=>Math.max(x.v,x.w))),X=i=>l+i*(W-l-6)/Math.max(1,L.length-1),Y=n=>t+(H-t-b)*(1-n/max);
+const path=k=>L.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x[k]).toFixed(1)).join(" ");
+let g="";for(let i=0;i<=4;i++){const n=Math.round(max*i/4),y=Y(n);g+=`<line x1="${l}" x2="${W}" y1="${y}" y2="${y}" stroke="#ececf0"/><text x="${l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8b8c93">${n}</text>`}
+const lab=[0,Math.floor((L.length-1)/2),L.length-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?"start":i===L.length-1?"end":"middle"}" font-size="11" fill="#8b8c93">${L[i].k.slice(8)}/${L[i].k.slice(5,7)}</text>`).join("");
+$("#chart").innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111" stop-opacity=".16"/><stop offset="1" stop-color="#111" stop-opacity="0"/></linearGradient></defs>${g}<path d="${path("v")} L${X(L.length-1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="url(#g)"/><path d="${path("v")}" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="${path("w")}" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round"/>${lab}</svg>`}
 
-  document.querySelectorAll(".wa-link").forEach(function(a){
-    a.href = waUrl(a.getAttribute("data-msg") || "Bonjour Karismatik Location,");
-    a.target = "_blank"; a.rel = "noopener";
-  });
+async function loadCars(){const {data,error}=await sb.from("cars").select("*").order("sort");if(error)return toast(error.message);cars=data||[];drawCars()}
+function drawCars(){$("#cars").innerHTML=cars.length?cars.map((c,i)=>{const cl=c.colors||[];return `<div class="card cc ${c.active?"":"off"}"><div class="im">${cl[0]?`<img src="${esc(img(cl[0].image_url))}" alt="">`:""}</div><div class="bd"><div class="row"><h4>${esc(c.name)}</h4><span class="pill">${esc(c.year||"")}</span></div>
+<div class="pr">${fmt(c.price_1)} / ${fmt(c.price_2)} / ${fmt(c.price_3)} DA</div><div class="row"><div class="dots">${cl.map(x=>`<i title="${esc(x.name)}" style="background:${esc(x.hex)}"></i>`).join("")}</div><label class="row" style="gap:8px;font-size:.85rem;color:var(--mut)">${c.active?"Visible":"Masquée"}<span class="tg"><input type="checkbox" data-a="${c.id}" ${c.active?"checked":""}><s></s></span></label></div>
+<div class="acts"><button class="btn ghost sm" data-m="${i}" data-s="-1" ${i?"":"disabled"}>↑</button><button class="btn ghost sm" data-m="${i}" data-s="1" ${i<cars.length-1?"":"disabled"}>↓</button><button class="btn sm" data-e="${c.id}">Modifier</button><button class="btn danger sm" data-x="${c.id}">Supprimer</button></div></div></div>`}).join(""):'<div class="card empty">Aucune voiture. Cliquez sur « Ajouter une voiture ».</div>'}
+$("#cars").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.e)return open(cars.find(c=>c.id===d.e));
+if(d.x){if(!confirm("Supprimer cette voiture définitivement ?"))return;const {error}=await sb.from("cars").delete().eq("id",d.x);return error?toast(error.message):(toast("Voiture supprimée"),loadCars())}
+if(d.m){const i=+d.m,j=i+ +d.s,a=[...cars];[a[i],a[j]]=[a[j],a[i]];const r=await Promise.all(a.map((c,k)=>sb.from("cars").update({sort:(k+1)*10}).eq("id",c.id)));return r.some(x=>x.error)?toast("Erreur"):loadCars()}};
+$("#cars").onchange=async e=>{const id=e.target.dataset.a;if(!id)return;const {error}=await sb.from("cars").update({active:e.target.checked}).eq("id",id);error?toast(error.message):loadCars()};
 
-  function buildFleet(){
-  var fleet = document.getElementById("fleet"); fleet.innerHTML = "";
-  cars.forEach(function(car){
-    var el = document.createElement("article");
-    el.className = "car";
-    var cur = car.colors[0];
-
-    var tiersHtml = car.tiers.map(function(t){
-      return '<div class="tier"><b>'+t[1]+'</b><small>'+t[0]+'</small></div>';
-    }).join("");
-
-    var swHtml = car.colors.length > 1
-      ? '<div class="swatches" role="group" aria-label="Couleur"><span class="lbl">Couleur : <span class="cname">'+cur.n+'</span></span>' +
-        car.colors.map(function(c,i){
-          return '<button type="button" class="sw" style="--c:'+c.c+'" aria-label="'+c.n+'" aria-pressed="'+(i===0)+'" data-i="'+i+'"></button>';
-        }).join("") + '</div>'
-      : '<div class="swatches"><span class="lbl">Couleur : '+cur.n+'</span></div>';
-
-    el.innerHTML =
-      '<div class="car-stage"><img src="'+cur.img+'" alt="'+car.name+' '+car.year+' '+cur.n+'" loading="lazy"></div>' +
-      '<div class="car-body">' +
-        '<div class="car-top"><h3>'+car.name+'</h3><span class="car-meta">'+car.meta+'</span></div>' +
-        swHtml +
-        '<div class="tiers">'+tiersHtml+'</div>' +
-        '<a class="btn btn-arrow book" href="#" target="_blank" rel="noopener">Réserver sur WhatsApp<span class="ar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>' +
-      '</div>';
-
-    var img = el.querySelector("img"), book = el.querySelector(".book"), cname = el.querySelector(".cname");
-    function msg(){
-      return "Bonjour Karismatik Location, je souhaite réserver la " + car.name + " " + car.year + " (" + cur.n + "). Dates de location : ";
-    }
-    function refresh(){ book.dataset.car = car.name+" "+car.year; book.dataset.color = cur.n; book.href = waUrl(msg()); img.alt = car.name+" "+car.year+" "+cur.n; }
-    refresh();
-
-    el.querySelectorAll(".sw").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var next = car.colors[+btn.dataset.i];
-        if (next === cur) return;
-        cur = next;
-        el.querySelectorAll(".sw").forEach(function(b){ b.setAttribute("aria-pressed", b === btn); });
-        cname.textContent = cur.n;
-        img.classList.add("swap");
-        var pre = new Image();
-        pre.onload = function(){ img.src = cur.img; img.classList.remove("swap"); };
-        pre.src = cur.img;
-        refresh();
-      });
-    });
-    fleet.appendChild(el);
-  });
-  }
-
-
-  // Hero columns
-  function buildHero(){
-  var cols = document.getElementById("heroCols");
-  if (cols) {
-    var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    var items = [];
-    cars.forEach(function(car){ car.colors.forEach(function(col){
-      items.push({img:col.img, name:car.name, price:"dès "+car.tiers[2][1], car:car.name+" "+car.year, color:col.n,
-        msg:"Bonjour Karismatik Location, je souhaite réserver la "+car.name+" "+car.year+" ("+col.n+"). Dates de location : "});
-    }); });
-    if (!items.length) return;
-    while (items.length < 9) items = items.concat(items);
-    var columns = [{dir:"up",t:38,items:[]},{dir:"down",t:44,items:[]},{dir:"up",t:41,items:[]}];
-    items.forEach(function(it,i){ columns[i%3].items.push(it); });
-    function card(it, hidden){
-      return '<a class="pcard" data-car="'+it.car+'" data-color="'+it.color+'" href="'+waUrl(it.msg)+'" target="_blank" rel="noopener"'+(hidden?' tabindex="-1" aria-hidden="true"':'')+'>' +
-        '<div class="pimg"><img src="'+it.img+'" alt="'+(hidden?'':it.name)+'" loading="lazy"></div>' +
-        '<span class="ppill"><span class="t"><b>'+it.name+'</b><em>'+it.price+'</em></span><span class="parrow">'+arrowSvg+'</span></span></a>';
-    }
-    cols.innerHTML = columns.map(function(col){
-      var one = col.items.map(function(it){return card(it,false);}).join("");
-      var two = col.items.map(function(it){return card(it,true);}).join("");
-      return '<div class="hc '+col.dir+'"><div class="hc-track" style="--t:'+col.t+'s">'+one+two+'</div></div>';
-    }).join("");
-  }
-  }
-
-  // Supabase : voitures + statistiques
-  var SB = window.KARISMATIK || {}, ON = !!(SB.SUPABASE_URL && SB.SUPABASE_ANON_KEY);
-  function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
-  function num(t){ return parseInt(String(t).replace(/\D/g,""),10) || 0; }
-  function mapRow(r){ return {name:r.name, year:r.year||"", meta:r.meta||r.year||"",
-    tiers:[["1 à 3 jours",fmtN(r.price_1)+" DA"],["3 à 7 jours",fmtN(r.price_2)+" DA"],["+ 10 jours",fmtN(r.price_3)+" DA"]],
-    colors:(r.colors||[]).map(function(c){ return {n:c.name, c:c.hex||"#888", img:c.image_url}; })}; }
-  function sync(){
-    var m = Math.min.apply(null, cars.map(function(c){ return num(c.tiers[2][1]); }).filter(Boolean));
-    if (isFinite(m)) [].forEach.call(document.querySelectorAll(".minp"), function(e){ e.textContent = fmtN(m); });
-    [].forEach.call(document.querySelectorAll(".avatars img"), function(im,i){ var c = cars[i % cars.length]; if (c && c.colors[0]) im.src = c.colors[0].img; });
-  }
-  function start(list){ if (list && list.length) cars = list; buildFleet(); buildHero(); sync(); }
-  if (ON) {
-    fetch(SB.SUPABASE_URL+"/rest/v1/cars?select=*&active=eq.true&order=sort.asc",{headers:{apikey:SB.SUPABASE_ANON_KEY,Authorization:"Bearer "+SB.SUPABASE_ANON_KEY}})
-      .then(function(r){ return r.ok ? r.json() : []; })
-      .then(function(rows){ start(rows.filter(function(r){ return r.colors && r.colors.length; }).map(mapRow)); })
-      .catch(function(){ start(); });
-  } else { start(); }
-
-  function sid(){ try{ var k="kl_sid", v=localStorage.getItem(k); if(!v){ v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now(); localStorage.setItem(k,v);} return v; }catch(e){ return "anon"; } }
-  function refName(){ try{ var u=new URLSearchParams(location.search).get("utm_source"), h=document.referrer?new URL(document.referrer).hostname:"", t=(u||h||"").toLowerCase();
-    if(!t||(h===location.hostname&&!u)) return "Direct"; if(/facebook|fb\./.test(t)) return "Facebook"; if(/instagram/.test(t)) return "Instagram"; if(/tiktok/.test(t)) return "TikTok";
-    if(/google/.test(t)) return "Google"; if(/snap/.test(t)) return "Snapchat"; if(/whatsapp|wa\.me/.test(t)) return "WhatsApp"; return t.replace(/^www\./,""); }catch(e){ return "Direct"; } }
-  function track(type,extra){ if(!ON||navigator.webdriver||/bot|crawl|spider|headless/i.test(navigator.userAgent)) return; var w=window.innerWidth, body={type:type,session_id:sid(),device:w<700?"mobile":(w<1100?"tablet":"desktop")}; for(var k in (extra||{})) body[k]=extra[k];
-    try{ fetch(SB.SUPABASE_URL+"/rest/v1/events",{method:"POST",keepalive:true,headers:{apikey:SB.SUPABASE_ANON_KEY,Authorization:"Bearer "+SB.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)}).catch(function(){}); }catch(e){} }
-  function srcOf(a){ if(a.classList.contains("float-wa")) return "Bouton flottant"; if(a.closest(".nav")) return "En-tête"; if(a.closest(".hero-cols")) return "Voitures du hero"; if(a.closest(".hero")) return "Hero";
-    if(a.closest(".car")) return "Fiche voiture"; if(a.closest("#conditions")) return "Conditions"; if(a.closest(".deliver")) return "Livraison"; if(a.closest("#contact")) return "Contact"; if(a.closest(".site-footer")) return "Pied de page"; return "Autre"; }
-  track("visit",{referrer:refName()});
-  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a"); if(!a) return; var h=a.getAttribute("href")||"", ex={source:srcOf(a)};
-    if(/wa\.me/.test(h)){ ex.car_name=a.dataset.car||null; ex.color=a.dataset.color||null; track("whatsapp",ex); } else if(h.indexOf("tel:")===0){ track("call",ex); } });
-
-  // Scroll spy for nav pills
-  var pills = Array.prototype.slice.call(document.querySelectorAll(".pills a"));
-  var targets = pills.map(function(a){ var id=a.dataset.s; return id==="top" ? document.getElementById("hero") : document.getElementById(id); });
-  function spy(){
-    var y = window.scrollY + 140, cur = 0;
-    targets.forEach(function(t,i){ if (t && t.offsetTop <= y) cur = i; });
-    pills.forEach(function(a,i){ a.classList.toggle("on", i === cur); });
-  }
-  window.addEventListener("scroll", spy, {passive:true}); spy();
-})();
-</script>
-</body>
-</html>
+function open(c){edit=c||null;$("#mt").textContent=c?"Modifier la voiture":"Ajouter une voiture";$("#fN").value=c?c.name:"";$("#fY").value=c?c.year||"":"";$("#fM").value=c?c.meta||"":"";$("#p1").value=c?c.price_1:"";$("#p2").value=c?c.price_2:"";$("#p3").value=c?c.price_3:"";$("#fA").checked=c?c.active:true;
+cols=c&&c.colors&&c.colors.length?c.colors.map(x=>({name:x.name,hex:x.hex||"#888888",url:x.image_url,file:null})):[{name:"",hex:"#8b8f96",url:"",file:null}];$("#mErr").textContent="";drawCols();$("#md").hidden=false}
+function drawCols(){$("#cols").innerHTML=cols.map((x,i)=>`<div class="cr"><input class="in" data-k="name" data-i="${i}" placeholder="Couleur (ex : Noir)" value="${esc(x.name)}"><input type="color" data-k="hex" data-i="${i}" value="${esc(x.hex)}"><div class="up">${x.file||x.url?`<img src="${esc(x.file?URL.createObjectURL(x.file):img(x.url))}" alt="">`:""}<input type="file" accept="image/*" data-k="file" data-i="${i}"></div><button class="btn danger sm" type="button" data-r="${i}" ${cols.length<2?"disabled":""}>×</button></div>`).join("")}
+$("#cols").oninput=e=>{const t=e.target,i=t.dataset.i;if(i==null)return;if(t.dataset.k==="file"){cols[i].file=t.files[0]||null;drawCols()}else cols[i][t.dataset.k]=t.value};
+$("#cols").onclick=e=>{const b=e.target.closest("[data-r]");if(b){cols.splice(+b.dataset.r,1);drawCols()}};
+$("#addC").onclick=()=>{cols.push({name:"",hex:"#111111",url:"",file:null});drawCols()};$("#add").onclick=()=>open();$("#cancel").onclick=()=>$("#md").hidden=true;
+async function resize(f){const b=await createImageBitmap(f),s=Math.min(1,1600/b.width),c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.9))}
+async function upload(f){const p=crypto.randomUUID()+".jpg",{error}=await sb.storage.from("car-images").upload(p,await resize(f),{contentType:"image/jpeg",cacheControl:"31536000"});if(error)throw error;return sb.storage.from("car-images").getPublicUrl(p).data.publicUrl}
+$("#save").onclick=async()=>{const err=m=>$("#mErr").textContent=m,name=$("#fN").value.trim(),pr=[1,2,3].map(n=>parseInt($("#p"+n).value,10));
+if(!name)return err("Indiquez le nom de la voiture.");if(pr.some(isNaN))return err("Renseignez les trois prix.");if(cols.some(c=>!c.name.trim()))return err("Donnez un nom à chaque couleur.");if(cols.some(c=>!c.file&&!c.url))return err("Ajoutez une photo pour chaque couleur.");
+const btn=$("#save");btn.disabled=true;btn.textContent="Enregistrement…";err("");
+try{const colors=[];for(const c of cols)colors.push({name:c.name.trim(),hex:c.hex,image_url:c.file?await upload(c.file):c.url});
+const row={name,year:$("#fY").value.trim(),meta:$("#fM").value.trim(),price_1:pr[0],price_2:pr[1],price_3:pr[2],colors,active:$("#fA").checked};
+const q=edit?sb.from("cars").update(row).eq("id",edit.id):sb.from("cars").insert({...row,sort:(Math.max(0,...cars.map(c=>c.sort))+10)});const {error}=await q;if(error)throw error;
+$("#md").hidden=true;toast("Enregistré");loadCars()}catch(e){err("Erreur : "+(e.message||e))}finally{btn.disabled=false;btn.textContent="Enregistrer"}};
+</script></body></html>
