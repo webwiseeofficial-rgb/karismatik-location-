@@ -45,23 +45,9 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;font-weight:800;lin
 .cr{display:grid;grid-template-columns:1fr 54px 1.4fr auto;gap:8px;align-items:center;background:#f6f6f7;border-radius:14px;padding:10px;margin-bottom:8px}.cr input[type=color]{width:54px;height:42px;padding:3px;border:1px solid #d9d9de;border-radius:10px;background:#fff}
 .up{display:flex;align-items:center;gap:8px;min-width:0}.up img{width:54px;height:40px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #e4e4e7}.up input{font-size:.78rem;max-width:150px}
 .hint{font-size:.8rem;color:var(--mut);margin:6px 0 12px}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;font-weight:500}
-@media(max-width:900px){
-#app{display:block}
-.mtop{display:flex;align-items:center;gap:10px;margin-bottom:18px}.mtop img{width:36px;height:36px;border-radius:50%;border:1.5px solid #111;object-fit:cover}.mtop b{letter-spacing:-.03em;font-size:1.05rem}
-aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:40;flex-direction:row;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(10,10,11,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #222}
-.br,.sp,.me{display:none}
-.nv{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:.68rem;border-radius:14px;text-align:center;min-width:0}.nv svg{width:21px;height:21px}
-main{padding:18px 16px calc(92px + env(safe-area-inset-bottom,0px))}
-.top{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:18px}h2{font-size:1.75rem}
-.seg{display:flex}.seg button{flex:1;padding:10px 6px}#add{width:100%;padding:14px}
-.grid{gap:12px}.mt{margin-top:12px}.c2,.f2{grid-template-columns:1fr}.f3{grid-template-columns:1fr 1fr 1fr}
-.k{grid-template-columns:1fr 1fr}.kpi b{font-size:1.9rem}.bar{grid-template-columns:1fr auto;gap:5px 12px}.bar span:first-child{white-space:normal}.bar b{grid-column:2;grid-row:1}.bar .t{grid-column:1/-1}
-.card{padding:18px;border-radius:20px}.card.cc{padding:0}.acts{display:grid;grid-template-columns:44px 44px 1fr 1fr;gap:8px}.acts .btn{padding:10px 4px;text-align:center}.cars{grid-template-columns:1fr}.btn.sm{padding:10px 16px}.in{font-size:16px}
-#md{padding:0;place-items:end center}.mb{width:100%;max-height:92vh;border-radius:26px 26px 0 0;padding:22px 18px calc(16px + env(safe-area-inset-bottom,0px))}
-.cr{grid-template-columns:1fr 54px 44px;grid-template-areas:"n c x" "u u u"}.cr .cn{grid-area:n}.cr .ccol{grid-area:c}.cr .cx{grid-area:x;padding:0;width:44px;height:42px}.cr .up{grid-area:u}.up input{max-width:none;flex:1;font-size:.85rem}
-.mact{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:#fff;padding:12px 0 4px;margin-top:10px!important}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);text-align:center}#login{padding:16px}
-}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 14px;overflow-x:auto}.br{padding:0 8px 0 0}.br small,.sp,.me{display:none}.nv{width:auto;padding:9px 14px;white-space:nowrap}.c2,.f2,.f3{grid-template-columns:1fr}.k{grid-template-columns:1fr 1fr}.cr{grid-template-columns:1fr 54px}.up{grid-column:1/-1}
+/* espace sur les côtés (bordures inchangées) */
+main{padding-left:34px;padding-right:34px}.card{padding:22px 22px}.card.cc{padding:0}.bd{padding:18px 22px 22px}.mb{padding:28px 26px}.lg{padding:34px 32px}.top{padding:0 2px}}
 </style></head><body>
 <div id="login"><form class="lg" id="lgForm"><img src="../assets/logo.jpg" alt=""><h1>Karismatik Location</h1><p>Connectez-vous pour gérer votre site</p>
 <div class="fld"><label>E-mail</label><input class="in" type="email" id="em" autocomplete="username" required></div>
@@ -120,7 +106,7 @@ chart(d.by_day||[]);
 bars("#bCar",d.by_car);bars("#bSrc",d.by_source);bars("#bDev",(d.by_device||[]).map(r=>({...r,label:{mobile:"Mobile",tablet:"Tablette",desktop:"Ordinateur"}[r.label]||r.label})));bars("#bRef",d.by_referrer)}
 function bars(el,rows){rows=rows||[];const m=Math.max(1,...rows.map(r=>r.n));$(el).innerHTML=rows.length?rows.map(r=>`<div class="bar"><span title="${esc(r.label)}">${esc(r.label)}</span><div class="t"><u style="width:${Math.max(3,r.n/m*100)}%"></u></div><b>${fmt(r.n)}</b></div>`).join(""):'<div class="empty">Pas encore de données</div>'}
 let lastRows=[];function chart(rows){lastRows=rows;const map={};rows.forEach(r=>map[r.day]=r);const L=[];for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString("sv-SE");L.push({k,v:(map[k]||{}).visitors||0,w:(map[k]||{}).whatsapp||0})}
-const W=Math.max(300,Math.round($("#chart").clientWidth)||800),H=W<520?200:250,l=34,b=28,t=10,max=Math.max(2,...L.map(x=>Math.max(x.v,x.w))),X=i=>l+i*(W-l-6)/Math.max(1,L.length-1),Y=n=>t+(H-t-b)*(1-n/max);
+const W=800,H=250,l=34,b=28,t=10,max=Math.max(2,...L.map(x=>Math.max(x.v,x.w))),X=i=>l+i*(W-l-6)/Math.max(1,L.length-1),Y=n=>t+(H-t-b)*(1-n/max);
 const path=k=>L.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x[k]).toFixed(1)).join(" ");
 let g="";for(let i=0;i<=4;i++){const n=Math.round(max*i/4),y=Y(n);g+=`<line x1="${l}" x2="${W}" y1="${y}" y2="${y}" stroke="#ececf0"/><text x="${l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8b8c93">${n}</text>`}
 const lab=[0,Math.floor((L.length-1)/2),L.length-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?"start":i===L.length-1?"end":"middle"}" font-size="11" fill="#8b8c93">${L[i].k.slice(8)}/${L[i].k.slice(5,7)}</text>`).join("");
